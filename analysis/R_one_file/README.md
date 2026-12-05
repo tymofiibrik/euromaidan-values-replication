@@ -1,7 +1,17 @@
-# One R file for "Value Shift in Time of Revolution and War: Ukraine, 2013-2024" (working version 5)
+# One R file for "Less Power, More Openness: Values Shift in Ukraine" (working version 7, 5 December 2026)
 
-`values_paper.R` (652 lines) reproduces every table and figure of the main text and the numbers quoted around them.
-It uses only the tidyverse. No functions are defined in the file.
+`values_paper.R` builds the Ukrainian data set from the ESS files and reproduces the main tables and figures of the earlier versions of the paper.
+It uses only the tidyverse and haven, and no functions of its own. It runs on R 4.0 and later: the pipe is `%>%`, not `|>`.
+
+## Data to download (folder `raw/`, next to the R file)
+- `ESS6UA.sav`: ESS Round 6, Ukraine, July–August 2013, edition 2.1 (ess.sikt.no)
+- `ESS10UAe3_0.sav`: ESS Round 10 related study, Ukraine, January–February 2022 (ess.sikt.no; latest edition at github.com/KSE-Sociological-Center/ESS10_Ukraine)
+- `ESS11e04_2.sav`: ESS Round 11 integrated file, edition 4.2. Only Ukraine (May–July 2024) is used; it carries the answers and the official weights
+
+Part 1.1 of the script reads these three files and writes `data/ess_ukraine_2013_2022_2024.csv`. Check on 5 December 2026: the rebuilt file matches the earlier file in every cell, with one exception, and the script's output is identical.
+- The earlier file took the 2024 answers from the national file and only the weights from the integrated file. In the integrated file the answers are the same, but `idno` is numbered differently.
+- One 2024 respondent's year of birth is 1934 in the integrated file and 1929 in the national file.
+- The 2005–2011 file (`data/ess_ukraine_2005_2011.csv`) is an extract of the 21 portraits and `pspwght` for Ukraine from the integrated files of Rounds 2–5. The country means (`data/value_map_country_means.csv`) are country-round averages.
 
 ## How to run
 1. Open `values_paper.R` in RStudio.
@@ -16,39 +26,30 @@ Package: `install.packages("tidyverse")`.
 | 2 The 21 portraits, ten values, four groups | Section "Measuring values" | |
 | 3 Ratings and priorities | Section "Measuring values" | |
 | 4 Sample sizes, education, age | Section "Data"; first paragraph of "What is the driver of change?" | console |
-| 4b Map of December 2013 | Figure 2; sentence on the populations nearest to the protesters | `figure_2_euromaidan_map_december_2013.png`, `figure_2_distance_to_protesters.csv` |
-| 5 Value map | Figure 3; sentence on the share of power in the move to the right | `figure_3_value_map.png`, `figure_3_value_map_coordinates.csv` |
+| 5 Value map | Figure 1; sentence on the share of power in the move to the right | `figure_1_value_map.png`, `figure_1_value_map_coordinates.csv` |
 | 6 Ratings 2005-2013 | Table 1 | `table_1.csv` |
 | 7 Ratings 2013, 2022, 2024 | Table 2; Table 3 (H1); sentence on answers to all 21 portraits | `table_2.csv` |
-| 7.4 Order of the ten values | Figure 1; the puzzle in the Introduction; section "Which values matter most" | `figure_1_value_ratings.png`, `.csv` |
-| 8 Composition of the sample | Figure 4; Table 3 (H2) | `figure_4_composition.csv`, `.png` |
-| 9 Birth cohorts | Figure 5; sentence on the number of cohorts | `figure_5_cohort_means.csv`, `figure_5_cohorts.png`, `text_cohort_changes.csv` |
-| 10 Macro-regions | Figure 6 | `figure_6_regions.csv`, `.png` |
-
-Figure 1 is drawn in part 7.4, after Table 2, because it uses the numbers of Table 2. Figure 2 is not estimated from survey data here: its points were read from the figure published by Sviatnenko and Vinogradov (2014) and are in `data/euromaidan_value_map_december_2013.csv`.
+| 8 Composition of the sample | Figure 2; Table 3 (H2) | `figure_2_composition.csv`, `.png` |
+| 9 Birth cohorts | Figure 3; sentence on the number of cohorts | `figure_3_cohort_means.csv`, `figure_3_cohorts.png`, `text_cohort_changes.csv` |
+| 10 Macro-regions | Figure 4 | `figure_4_regions.csv`, `.png` |
 
 `results/console_output.txt` is what the file printed on 29 November 2026.
 
 ## Check against the manuscript
-The tables the manuscript was built from (Python, `analysis/output/main_text/` of the replication package) were compared with the output of this file (`results/comparison_with_manuscript_tables.csv`):
+The tables the manuscript was built from (Python, `analysis/output/main_text/` of the replication package) were compared with the output of this file:
 
 | Result | Values compared | Largest difference |
 |---|---|---|
-| Table 1 | 10 | 1.8e-15 |
-| Table 2 | 14 | 2.7e-15 |
-| Figure 1: mean ratings in the three rounds | 30 | 8.9e-16 |
-| Figure 2: positions read from the published map (same file as the manuscript figure) | 38 | 0 |
-| Figure 3: coordinates of 279 country-rounds | 558 | 5e-16 |
-| Figure 4: total change and composition part | 14 | 1.8e-15 |
-| Figure 4: bootstrap limits (R draws its own samples) | 14 | 0.0077 |
-| Figure 5: cohort means | 60 | 1.8e-15 |
-| Figure 6: regional change in priority | 56 | 2.2e-16 |
+| Table 1 | 10 | 3.1e-14 |
+| Table 2 | 14 | 3.2e-14 |
+| Figure 2: total change and composition part | 14 | 1.8e-15 |
+| Figure 2: bootstrap limits (R draws its own samples) | 14 | 0.0077 |
+| Figure 3: cohort means | 60 | 1.8e-15 |
+| Figure 4: regional change in priority | 56 | 2.2e-16 |
+| Figure 1: coordinates of 279 country-rounds | 558 | 5e-16 |
+| Text: change in the mean rating of all portraits (2 changes, 2 p-values) | 4 | 1.4e-05 |
 
-The bootstrap limits of Figure 4 use R's own random draws and therefore differ from the published ones in the third decimal.
-
-## Changes from the file for working version 4
-- New Figure 1 (order of the ten values in the three rounds) and new Figure 2 (map of December 2013); the former Figures 1 to 4 are now Figures 3 to 6, and the output files were renamed accordingly.
-- A fourth data file, `data/euromaidan_value_map_december_2013.csv`, described in `data/data_dictionary.csv`.
+The bootstrap limits of Figure 2 use R's own random draws and therefore differ from the published ones in the third decimal.
 
 ## Changes from the file for working version 3
 - The former Figure 2 (change in ratings with intervals) was removed from the paper and from this file; Figures 3 to 5 are now Figures 2 to 4.
