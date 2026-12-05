@@ -337,6 +337,40 @@ rep("because the first dimension of Figure 3 combines the two theoretical axes",
 rep("The decomposition in Appendix B is carried out on the conventional axes.",
     "The comparisons with other countries in Figure 7 and Table 4 and the decomposition in Appendix B are carried out on these conventional axes.")
 
+# ---------- sixth message of 5 December
+rep("No specific funding was obtained for this work. Ukraine's participation in the European Social Survey, which collected the data analysed here, was funded with support from the United Kingdom and Norway [AUTHOR: name the funding bodies and grant numbers].",
+    "No specific funding was obtained for this work. The Ukrainian data come from the European Social Survey. The Round 10 related study for Ukraine (January–February 2022) was funded by [AUTHOR: name the funder of the 2022 related study]. In 2022 the General Assembly of ESS ERIC invited Ukraine to take part in Rounds 11 to 13 as a guest country without the central coordination fee, and Ukrainian fieldwork in Round 11 (2023–24) was funded by the UK Economic and Social Research Council (UKRI-ESRC). Ukrainian fieldwork in Round 12 (2025–26), which is not analysed here, is funded by the Norwegian Ministry of Education and Research.")
+# Appendix B method, written out
+i = s.index("This appendix decomposes the change between 2013 and January 2022 on the two conventional value axes")
+j = s.index("Intervals are percentile intervals from 300 bootstrap replications", i)
+s = s[:i] + (
+    "This appendix decomposes the change between 2013 and January 2022 on the two value axes used in Figure 7 and Table 4 by reweighting. "
+    "The question is what the 2013 mean would have been if the 2013 sample had looked like the 2022 sample. A logistic regression predicts, from a respondent's characteristics, "
+    "whether the respondent was interviewed in 2013 or in 2022. Each 2013 respondent is then given a weight based on these predicted probabilities, so that the reweighted 2013 sample "
+    "has the same distribution of these characteristics as the 2022 sample. The characteristics form four blocks, which are added one at a time (first A, then A and B, and so on): "
+    "(A) demography and place: age group, sex, education, settlement type and macro-region, with an age-by-sex interaction; "
+    "(B) occupation and work: ISCO major group of the current or last job, paid work, self-employment, supervisory position and household size; "
+    "(C) language spoken at home, denomination and religiosity; "
+    "(D) vote in the last national election, in three categories: parties oriented to Russia, other parties, and did not vote. Parties oriented to Russia are, in the 2013 survey "
+    "(the parliamentary election of 2012), the Party of Regions and the Communist Party of Ukraine; in the 2022 survey (the election of 2019), Opposition Platform – For Life, "
+    "Opposition Bloc and the Party of Shariy; and in the 2024 survey, Opposition Platform – For Life and Opposition Bloc (the Party of Shariy was not among the listed options). "
+    "Other parties are all other parties named, for example Batkivshchyna, Svoboda and UDAR in 2013 and Servant of the People, European Solidarity, Batkivshchyna and Holos "
+    "in 2022 and 2024. The third category also includes respondents who were not eligible to vote or did not answer. "
+    "The contribution of a block is how much the reweighted 2013 mean moves when that block is added. Territory is the difference between the 2013 mean on all territory "
+    "surveyed and on the 23 common oblasts. Respondents who did not answer a question used in the reweighting are not dropped: a missing answer is treated as a category of "
+    "its own, so the analysis keeps every respondent (n = 1641 in 2013 and 1386 in 2022 on the common territory). ") + s[j:]
+rep("*Rows 4–9: blocks enter cumulatively in the order A to D, and the contributions depend on that order; the Shapley rows average each block's contribution over all 24 orders.",
+    "*Rows 4–9: blocks enter cumulatively in the order A to D, so a block's contribution can depend on the order in which the blocks are added. The Shapley rows average each block's contribution over all 24 possible orders of the four blocks, so that the result no longer depends on the order.")
+# drop Appendix C; define the axes in the main text
+s = s[:s.index("## Appendix C: Ukraine's Path on the Two Conventional Value Axes")].rstrip() + "\n"
+rep(" on the two theoretical axes of Schwartz's value circle (Appendix C, Figure A3), measured as the distance between a country's positions in two rounds.",
+    ", measured as the distance between a country's positions in two rounds. These distances are measured not on the map of Figure 6 but on the two axes that Schwartz's theory defines in advance: "
+    "the horizontal axis is the priority of openness to change (self-direction, stimulation and hedonism) minus the priority of conservation (security, conformity and tradition), and the vertical axis is the priority of self-transcendence (universalism and benevolence) minus the priority of self-enhancement (power and achievement), "
+    "each computed from the 21 portraits centred on the respondent's own mean and averaged by country and round.")
+rep("*Figure 7. Distance moved on the two theoretical axes of the value circle (Appendix Figure A3), compared in two ways.",
+    "*Figure 7. Distance moved on the two axes of the value circle (openness to change minus conservation; self-transcendence minus self-enhancement), compared in two ways.")
+rep("on the same two theoretical axes (Appendix Figure A3), I compare Ukraine", "on the same two axes as in Figure 7, I compare Ukraine")
+
 # ---------- title page with word count
 main = s[s.index('## Introduction'):s.index('## Funding')]
 refs = s[s.index('## References'):s.index('## Appendix A')]
