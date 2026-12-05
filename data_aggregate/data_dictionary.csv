@@ -1,0 +1,22 @@
+file,column,meaning
+ess_ukraine_2013_2022_2024.csv,idno,ESS respondent number
+ess_ukraine_2013_2022_2024.csv,year,"year of the survey: 2013 (ESS round 6, July-August 2013), 2022 (round 10, January-February 2022), 2024 (round 11, May-July 2024)"
+ess_ukraine_2013_2022_2024.csv,weight,"weight released with the round, scaled to mean 1 within the round: ESS post-stratification weight (pspwght) in 2013 and 2022; ESS design weight in 2024, where pspwght equals dweight"
+ess_ukraine_2013_2022_2024.csv,common_territory,TRUE if the respondent lives in one of the 23 oblasts surveyed in all three rounds
+ess_ukraine_2013_2022_2024.csv,oblast,oblast of residence
+ess_ukraine_2013_2022_2024.csv,macro_region,"West, Centre, South or East"
+ess_ukraine_2013_2022_2024.csv,year_of_birth,year of birth (ESS yrbrn)
+ess_ukraine_2013_2022_2024.csv,age,age in years (ESS agea in 2013 and 2022; 2024 minus year of birth in 2024)
+ess_ukraine_2013_2022_2024.csv,female,"1 = woman, 0 = man"
+ess_ukraine_2013_2022_2024.csv,education,from ESS edulvlb: higher (600 and above); vocational (400-599); secondary or lower (below 400)
+ess_ukraine_2013_2022_2024.csv,income_decile,"household income decile, 1-10 (ESS hinctnta); empty if not reported"
+ess_ukraine_2013_2022_2024.csv,settlement,"from ESS domicil: big city (1 big city, 2 suburbs); town (3); village (4 village, 5 farm)"
+ess_ukraine_2013_2022_2024.csv,employed,"1 = in paid work (main activity in the last 7 days, ESS mnactic = 1, in 2013 and 2022; ESS pdwrk in 2024)"
+ess_ukraine_2013_2022_2024.csv,marital_status,"ESS marsts: 1 = married, 4 = divorced, 5 = widowed, 6 = never married; empty = question not asked (respondent lives with a partner)"
+ess_ukraine_2013_2022_2024.csv and ess_ukraine_2005_2011.csv,impsafe ... iprspot,"the 21 portraits of the Schwartz questionnaire, original ESS coding: 1 = very much like me ... 6 = not like me at all; 7, 8, 9 = no answer"
+ess_ukraine_2005_2011.csv,year,"year of the survey: 2005 (ESS round 2), 2006 (round 3), 2009 (round 4), 2011 (round 5)"
+ess_ukraine_2005_2011.csv,weight,ESS post-stratification weight (pspwght)
+value_map_country_means.csv,"country, ess_round",ESS country code and round (1-11)
+value_map_country_means.csv,Security ... Power,"mean rating of the value in that country and round (scale 1-6, 6 = very much like me; respondents with at least 16 valid answers; ESS post-stratification weight)"
+euromaidan_value_map_december_2013.csv,"unit, kind","Euromaidan (protesters interviewed on 7-8 December 2013, n = 443), Ukraine, or an EU member state (population averages, ESS 2010-2013); positions read from Figure 2 of Sviatnenko and Vinogradov (2014) by analysis/code/digitise_euromaidan_value_map.py"
+euromaidan_value_map_december_2013.csv,"openness_minus_conservation, selftranscendence_minus_selfenhancement",the two axes of that published map

@@ -1,0 +1,2239 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+%
+\documentclass[
+  12pt,
+  a4paper,
+]{article}
+\usepackage{amsmath,amssymb}
+\usepackage{lmodern}
+\usepackage{setspace}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math}
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{xcolor}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\def\maxwidth{\ifdim\Gin@nat@width>\linewidth\linewidth\else\Gin@nat@width\fi}
+\def\maxheight{\ifdim\Gin@nat@height>\textheight\textheight\else\Gin@nat@height\fi}
+\makeatother
+% Scale images if necessary, so that they will not overflow the page
+% margins by default, and it is still possible to overwrite the defaults
+% using explicit options in \includegraphics[width, height, ...]{}
+\setkeys{Gin}{width=\maxwidth,height=\maxheight,keepaspectratio}
+% Set default figure placement to htbp
+\makeatletter
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\ifLuaTeX
+  \usepackage{selnolig}  % disable illegal ligatures
+\fi
+\IfFileExists{bookmark.sty}{\usepackage{bookmark}}{\usepackage{hyperref}}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same} % disable monospaced font for URLs
+\hypersetup{
+  pdftitle={Less Power, More Openness: Values Shift in Ukraine},
+  pdfauthor={Tymofii Brik, Kyiv School of Economics},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Less Power, More Openness: Values Shift in Ukraine}
+\author{Tymofii Brik, Kyiv School of Economics}
+\date{}
+
+\begin{document}
+\maketitle
+
+\setstretch{1.5}
+\hypertarget{abstract}{%
+\subsection{Abstract}\label{abstract}}
+
+Did Ukrainians' basic values change after Euromaidan and after Russia's
+full-scale invasion? Using the European Social Survey of 2005--2024, I
+compare rounds fielded in July--August 2013, January--February 2022 and
+May--July 2024. Between 2013 and 2022 the importance of power and of
+self-enhancement fell, while universalism, self-direction and security
+rose. This reversed Ukraine's pre-2013 trend, and the fall in power was
+the largest among 19 European countries surveyed in both periods. The
+change occurred within birth cohorts and is not explained by sample
+composition. After the invasion I find no comparable change: none of 14
+indicators changed in priority.
+
+\emph{Keywords: Euromaidan; Revolution of Dignity; Ukraine; Schwartz
+values; European Social Survey; Russia's full-scale invasion}
+
+\hypertarget{introduction}{%
+\subsection{Introduction}\label{introduction}}
+
+Research on Ukraine's mass protests, including Euromaidan (also known as
+the Revolution of Dignity), has been ample in political science and has
+mostly asked who protested, why, and what the protests did to politics.
+On-site surveys of Euromaidan protesters, interviews and focus groups
+describe a diverse set of participants, for whose mobilisation personal
+ties that existed before the protest mattered more than social media,
+which spread information and framed the claims (Onuch 2015a; Onuch
+2015b; Onuch and Sasse 2016). Panel data collected before and after the
+protests show that taking part moved protesters' views on the issues at
+the centre of the protest towards its main frames (Pop-Eleches,
+Robertson and Rosenfeld 2022). Much is known about how national identity
+changed after 2014. It became more salient relative to other identities,
+and belonging to the Ukrainian nation came to mean a greater distance
+from Russia. The main dividing line moved east and now lies between
+Donbas and the neighbouring regions (Kulyk 2016). Among residents and
+former residents of Donbas, identities polarised while civic identities
+were preserved or strengthened (Sasse and Lackner 2018). Much is also
+known about the rise in support for democracy between 2019 and 2022
+(Onuch 2022a) and about the rally of ordinary Ukrainians around their
+state after Russia's full-scale invasion (Onuch and Hale 2022). What is
+not known is whether any of this reached the layer that social
+psychologists and sociologists call basic values. These are the
+trans-situational goals that guide what a person considers worth
+striving for; they are formed in socialisation and are thought to be
+stable in adulthood (Schwartz 1992). The closest paper to this one is by
+Akaliyski and Reeskens (2024), who compared Ukraine after Euromaidan
+with Russia and with the countries of the European Union on an index
+built from the European Values Study and the World Values Survey of
+2017--2021. They did not aim to measure how values in Ukraine evolved
+over a longer period, which is what this paper does. Two studies by
+Ukrainian researchers did measure the values of Euromaidan participants,
+with the same Schwartz instrument, while the protest was going on
+(Shestakovskyi 2014; Shestakovskii 2015; Sviatnenko and Vinogradov
+2014). No one followed up on them, and no one has asked whether the
+values of the population as a whole changed after Euromaidan. This paper
+does both.
+
+The argument that mass mobilisation is a formative experience for
+citizens has mostly been made with attitudes. On this argument the
+Orange Revolution and Euromaidan did not merely express but shaped the
+democratic commitments of the `independence generation' and of the
+Ukrainian civic nation more broadly, and the evidence for it is support
+for democracy, attachment to the state and willingness to defend it
+(Onuch 2022a; Onuch and Hale 2022; Onuch 2024). From the perspective of
+political science, attitudes are crucial objects of study, but they are
+also known to be volatile and reversible, because they respond to
+context (Mueller 1970; Dinesen and Jæger 2013). Sociological scholarship
+has a well-developed account of how values change slowly. They change
+with economic development (Inglehart and Baker 2000), with the
+replacement of one generation by the next (Inglehart 1990), and with
+adaptation to the institutions under which people live (Schwartz and
+Bardi 1997). Much less is known about what abrupt political events do to
+values. Most of the existing studies use small samples or short periods
+of time. For instance, students were studied after a terrorist attack
+(Verkasalo, Goodwin and Bezmenova 2006), adolescents in a town under
+bombardment (Daniel et al.~2013), soldiers before and after a tour of
+duty (Sundberg 2016) and young Europeans through the financial crisis of
+2008 (Sortheix et al.~2019). In contrast, this paper investigates the
+basic values of a national population before and after a revolution and
+again after an invasion.
+
+A new and growing literature measures how the attitudes, trust and
+values of Ukrainians responded to the full-scale invasion. A two-wave
+panel of 595 persons interviewed before and during the war of 2022 shows
+that greater personal exposure to the war did not increase religiosity
+(Karakai and Moskotina 2025). Two-wave panel data collected before and
+after February 2022 show that trust in the European Parliament rose
+after the invasion (Karakai et al.~2026a). A nationwide cross-sectional
+survey of September 2023 finds only a modest association of war exposure
+and insecurity with spiritual practices and none with supernatural
+beliefs (Karakai et al.~2026b). A recent preprint combines the ESS
+rounds of 2022 and 2024 with panel data and reports that the rally in
+trust in domestic institutions had largely dissipated by late 2024 and
+that most human values remained stable (Karakai and Hatsko 2026), which
+agrees with my result for the period after the invasion. Sociologists
+have also begun to review the consequences of this war for society more
+broadly (Gerber et al.~2026). These studies are quick assessments of the
+response to the war. Their panel is small, their period begins in
+January 2022, and they do not yet give a comprehensive description of
+Ukrainian society and of how its values evolved before the invasion.
+This is what the present paper adds.
+
+Ukraine between 2013 and 2024 offers a rare design (Figure 1). The
+European Social Survey (ESS) was conducted as Round 6 in July--August
+2013; as Round 10 between 18 January and 8 February 2022, sixteen days
+before the invasion; and as Round 11 between 30 April and 3 July 2024.
+The same twenty-one items on values were asked each time, in
+face-to-face interviews, which in 2024 were conducted despite the
+ongoing war.
+
+\begin{figure}
+\centering
+\includegraphics{figures/fig_timeline_en.png}
+\caption{Figure 1}
+\end{figure}
+
+\emph{Figure 1. Fieldwork of the European Social Survey in Ukraine
+(blue) and major events (red), 2004--2024. Ukraine did not take part in
+Rounds 7 to 9 (grey band).}
+
+As this paper shows, in Ukraine almost all of the change in basic values
+happened between 2013 and January 2022: power and achievement lost
+importance, and universalism, self-direction, hedonism and security
+gained it. Which values do Ukrainians rate highest? The answer is the
+same in 2013, in January 2022 and in 2024. Security comes first in every
+round (mean ratings of 4.71, 4.94 and 4.91 on the six-point scale), and
+benevolence and universalism follow it. Judged by the top of this order,
+the priorities of Ukrainians look constant. Yet the ratings of eight of
+the ten values changed between 2013 and January 2022, and the country as
+a whole moved towards openness to change. Constant priorities at the top
+and a shift underneath them are the puzzle that motivates this paper.
+
+I also show the longer historical context with ESS data from 2005.
+Between 2005 and 2013 Ukrainians came to rate achievement and power
+higher. After Euromaidan this trend did not continue. Power and
+achievement lost importance, and a shift towards openness to change was
+observed. I also compare Ukraine with the other countries of the ESS.
+Over intervals of the same length, few countries moved as far on the
+value map as Ukraine did between 2013 and 2022, and in no other country
+of the survey did the importance of power fall as much over the same
+years.
+
+It is not easy to explain why this turn happened. The ESS is a
+cross-sectional survey, and each round interviews a new sample. Ukraine
+lost territory and lives, and millions of people left the country or
+moved within it. Changes in the data can therefore reflect not a change
+of mind but a change in who could be interviewed. I address this by
+examining the composition of the samples, birth cohorts, internal
+displacement, the loss of territory and regional differences.
+
+The obvious limitation of my design is the long interval between the
+measurements of 2013 and 2022. The data show that values changed, but
+they cannot show when the change began. My conjecture is that Euromaidan
+opened a new period in Ukraine, the post-Euromaidan period, which
+changed the country as a whole. This period brought a turnover of
+political elites, reforms and new legal frameworks, European
+integration, the loss of territory, and a war accompanied by
+nation-building and its narratives. The measurement after the invasion
+comes early, since the latest data are from 2024. Still, it is plausible
+that the change in values before the invasion was large enough that the
+full-scale invasion did not alter much.
+
+\hypertarget{sociological-studies-of-values}{%
+\subsection{Sociological Studies of
+Values}\label{sociological-studies-of-values}}
+
+Students of post-communist politics have long treated mass mobilisation
+as a dependent variable, something that elections, fraud, networks and
+opportunity structures explain (Tucker 2007; Beissinger 2013; Onuch
+2014). Some scholars treat it as an independent variable, an experience
+that changes the people who live through it. Panel data collected before
+and after Euromaidan show that taking part moved protesters' views on
+the issues at the centre of the protest towards its main frames and left
+their views on other issues unchanged (Pop-Eleches, Robertson and
+Rosenfeld 2022). A broader argument has been developed across the
+Ukrainian cases of 2004, 2013--14 and 2022. It holds that repeated
+episodes of ordinary citizens defending the state and its institutions
+have shaped a civic, state-centred national identity. This identity, and
+not ethnicity, language or region, is seen as the micro-foundation of
+Ukrainians' wartime behaviour and of their rallying to democracy (Onuch
+2022a; Onuch and Hale 2022; Onuch 2024).
+
+This literature explains a great deal about Ukrainian political culture,
+political behaviour and engagement, and political change. It engages
+less with the deeper layer of culture that is rooted in the
+socialisation of individuals. Consider such fundamental orientations as
+individualism and collectivism, trust in other people, the forming of
+long-lasting relationships, or the meanings that people attach to their
+actions. Such big questions are often studied by sociologists in the
+framework of culture and values, although culture is itself a complex
+term with its own history and competing schools of thought. Polavieja
+(2015) discusses how culture can be conceptualised and measured, and
+shows how hard it is to separate culture from the circumstances in which
+people live, because preferences and beliefs are shaped by people's own
+experiences and by the conditions that constrain their actions.
+
+Why does it matter whether fundamental values changed? One reason is the
+argument that Ukrainian society has changed profoundly since the
+collapse of the Soviet Union, through revolutions and war (Kulyk 2016;
+Onuch and Hale 2022). A change of that depth should also be reflected in
+culture and values. The other reason is that attitudes are volatile and
+can change quickly with the local political context and with policies
+(Mueller 1970; Dinesen and Jæger 2013). A deep change in society can be
+overlooked if it is judged only by attitudes, which are known to be
+fickle.
+
+In Schwartz's model (Schwartz 1992; Schwartz 2012), values are ten broad
+motivational goals arranged on a circle (Figure 2). Values next to each
+other on the circle are compatible, and values on opposite sides
+conflict, so that pursuing one makes it harder to pursue the other. The
+circle is organised by two axes: openness to change (self-direction,
+stimulation, hedonism) against conservation (security, conformity,
+tradition), and self-enhancement (power, achievement) against
+self-transcendence (universalism, benevolence). Table 1 defines the ten
+values by the goal that each of them expresses.
+
+\begin{figure}
+\centering
+\includegraphics{figures/fig_schwartz_circle_en.png}
+\caption{Figure 2}
+\end{figure}
+
+\emph{Figure 2. Schwartz's circle of ten basic values and the four
+higher-order groups. Adjacent values are compatible; opposite values
+conflict. Drawn after Schwartz (1992) and Schwartz (2012).}
+
+\textbf{Table 1. The ten basic values and the goals they express (after
+Schwartz 2012)}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+Higher-order group
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Defining goal
+\end{minipage} \\
+\midrule()
+\endhead
+Openness to change & Self-direction & Independent thought and action:
+choosing, creating, exploring \\
+Openness to change & Stimulation & Excitement, novelty and challenge in
+life \\
+Openness to change / Self-enhancement & Hedonism & Pleasure and sensuous
+gratification for oneself \\
+Self-enhancement & Achievement & Personal success through demonstrating
+competence according to social standards \\
+Self-enhancement & Power & Social status and prestige, control or
+dominance over people and resources \\
+Conservation & Security & Safety, harmony and stability of society, of
+relationships and of self \\
+Conservation & Conformity & Restraint of actions likely to upset or harm
+others and to violate social expectations or norms \\
+Conservation & Tradition & Respect for, commitment to and acceptance of
+the customs and ideas of one's culture or religion \\
+Self-transcendence & Benevolence & Preserving and enhancing the welfare
+of the people with whom one is in frequent personal contact \\
+Self-transcendence & Universalism & Understanding, appreciation,
+tolerance and protection of the welfare of all people and of nature \\
+\bottomrule()
+\end{longtable}
+
+\emph{In this paper hedonism is counted with openness to change,
+following the ESS convention. In the questionnaire each value is
+measured by two portraits (universalism by three), for example `It is
+important to him to be rich. He wants to have a lot of money and
+expensive things' for power.}
+
+Values are formed in socialisation and are assumed to be stable in
+adulthood. When they move, they move slowly, through adaptation to
+changed life circumstances or through identification with a group whose
+values one adopts (Bardi and Goodwin 2011). Communist rule left
+measurable traces in them (Schwartz and Bardi 1997), and so, at the
+margin, did the financial crisis of 2008 (Sortheix et al.~2019) and even
+a terrorist attack (Verkasalo, Goodwin and Bezmenova 2006). In
+sociological theory values are not immovable. They can change, but when
+they do, the change is read as something formative and not as a response
+to the policies of the day.
+
+\hypertarget{how-political-shocks-could-have-changed-values}{%
+\subsubsection{How political shocks could have changed
+values}\label{how-political-shocks-could-have-changed-values}}
+
+Bardi and Goodwin (2011) name adaptation to changed life circumstances
+and identification with a group among the processes that can move
+values, and Schwartz and Bardi (1997) derived the value profile of
+Eastern Europe from adaptation to life under communist rule. Another
+body of research is concerned with threat and with the many observations
+that conflicts and attacks raise the demand for security. After the
+attacks of 11 September 2001, security values rose among Finnish
+students and stimulation fell, and security returned towards its earlier
+level in later samples (Verkasalo, Goodwin and Bezmenova 2006). Among
+adolescents in an Israeli town bombed in 2006, security, tradition and
+power rose (Daniel et al.~2013). Among young Europeans after the
+financial crisis of 2008, security, tradition and benevolence rose and
+hedonism, self-direction and stimulation fell (Sortheix et al.~2019). In
+these studies threat moves people towards conservation and away from
+openness. Ukraine between 2013 and 2024 was exposed to threats of the
+same kind and of a far greater scale: the annexation of Crimea and the
+war in Donbas from 2014, and the full-scale invasion from 2022. If
+threat is what moves values, Ukrainians should have come to value
+security, conformity and tradition more, and stimulation and
+self-direction less, and the invasion should have moved them further in
+that direction.
+
+Alternatively, Euromaidan and the period it opened could have created
+new social norms and new circumstances. If people came to identify with
+those norms, or with the group that carried them, their values should
+have moved; change itself, for example, may have come to be valued more.
+The protest's claims were about civic identity and the protection of
+rights and were directed against arbitrary power and enrichment in
+office (Onuch 2015b; Pop-Eleches, Robertson and Rosenfeld 2022), so it
+is plausible that the values of self-transcendence should have gained
+and power should have lost.
+
+Other explanations can be derived from value theory as well. Inglehart's
+socialisation thesis holds that aggregate value change in a society
+proceeds mainly through generational replacement (Inglehart 1990).
+Cohorts socialised under different conditions enter and leave the adult
+population. On that account, any change between 2013 and 2024 should be
+concentrated among the younger cohorts and should be small within
+cohorts. The period-effect approach holds, by contrast, that a
+sufficiently powerful collective experience moves every cohort at once.
+It should also be kept in mind that changes in average values are not
+only changes in how people think over the course of their lives. They
+can be a change of population through ageing, educational expansion,
+emigration, the loss of occupied territory and internal displacement.
+Finally, the role of regions should not be ignored; the next section
+explains why the South and East of Ukraine are the regions where change
+should be largest if it was a by-product of the political re-orientation
+after 2014.
+
+\hypertarget{the-ukrainian-case}{%
+\subsubsection{The Ukrainian case}\label{the-ukrainian-case}}
+
+Euromaidan began on 21 November 2013, when the government of President
+Viktor Yanukovych suspended the signing of the Association Agreement
+with the European Union. The protest, centred on Kyiv's Independence
+Square (Maidan Nezalezhnosti), grew after the police dispersed students
+by force on 30 November and lasted three months. More than a hundred
+protesters were killed, most of them in February 2014, and Yanukovych
+fled the country on 22 February 2014. Its participants came from many
+groups and regions, and its claims went beyond European integration to
+dignity, the rule of law and opposition to corruption and arbitrary
+power (Onuch 2015b; Onuch and Sasse 2016). This is why the protest is
+also known as the Revolution of Dignity. Its claims are closely related
+to values. The rejection of arbitrary power and of enrichment in office
+runs against power and achievement, and the claims of dignity and equal
+rights express universalism. A protest of this scale could therefore
+have moved values directly, among those who took part and those who
+identified with them.
+
+The protest was followed within weeks by other events that could also
+have moved values (Figure 1). Russia annexed Crimea in February and
+March 2014, and from April 2014 a war in Donbas, backed by Russia,
+continued until the full-scale invasion. Many people were displaced from
+the occupied territories. The Association Agreement with the EU was
+signed in 2014, Ukrainians received visa-free travel to the Schengen
+area in June 2017, and a series of reforms decentralised local
+government and created new anti-corruption institutions. National
+identity became more salient and more distant from Russia (Kulyk 2016),
+and in Donbas civic identities were preserved or strengthened while
+other identities polarised (Sasse and Lackner 2018). The war in Donbas
+is a source of threat and should have moved values towards conservation.
+Closer ties with Europe, freer travel and reforms could have moved them
+towards openness and self-transcendence. In this paper the change in
+values is therefore attributed to the post-Euromaidan period as a whole
+and not to the protest alone.
+
+The re-orientation after 2014 was not the same everywhere. Before 2014
+orientations towards Russia were strongest in the South and East of the
+country (Kulyk 2016). If the change in values is a by-product of the
+political re-orientation after 2014, it should be largest where that
+re-orientation was sharpest, in the South and East, and it should not be
+uniform across regions.
+
+The full-scale invasion of 24 February 2022 brought a threat of a
+different scale: mass casualties, the occupation of further territory,
+the displacement of millions of people within the country and abroad,
+and attacks on cities across Ukraine. Ukrainians rallied around their
+state (Onuch and Hale 2022). If threat moves values, the invasion should
+have moved them towards security and conservation. Since the values of
+adults change slowly, however, two years may be too short for such a
+change to appear.
+
+\hypertarget{hypotheses}{%
+\subsubsection{Hypotheses}\label{hypotheses}}
+
+Based on the previous discussion, I formulate my hypotheses in an
+exploratory way, since the direction of value change is an empirical
+question to be answered from the data. I want to investigate which
+changes happened and to test potential explanations of these changes.
+
+Based on a long tradition of value studies, I formulate the expectation
+H1: values are formed in socialisation and move in adulthood through
+slow processes, adaptation to changed circumstances and identification
+with a group (Schwartz 1992; Bardi and Goodwin 2011). A decade of
+changed circumstances should leave a larger mark than the first years of
+a war. Value change between 2013 and January 2022 should therefore be
+larger than value change between January 2022 and 2024.
+
+As stated above, Inglehart suggested that values change from one cohort
+to the next, but he and others also observed that values can change with
+a shifting context. This will be investigated with empirical data. H2:
+value change can result from a composition effect, that is, from changes
+in the composition of the sample by age, sex, education, income,
+settlement type, region and employment, from migration, and from the
+loss of territory.
+
+H1 alone cannot distinguish the effect of the post-Euromaidan period
+from the effect of time, because values could change more over eight
+years than over two for no particular reason. H3 therefore asks whether
+the change was unusual. H3: if the post-Euromaidan period, and not only
+the passage of time, moved values, the change in Ukraine between 2013
+and January 2022 should depart in direction from Ukraine's own trend
+before 2013, and it should be larger than the change observed in other
+European countries over the same years and over intervals of similar
+length.
+
+\hypertarget{data}{%
+\subsection{Data}\label{data}}
+
+Ukraine has taken part in the ESS since the survey's second round
+(2004/05). The national team worked at the Institute of Sociology of the
+National Academy of Sciences of Ukraine, which conducted the first
+surveys. The series ran through five rounds, with fieldwork in
+February--March 2005, December 2006--January 2007, March--April 2009,
+June--July 2011 and July--August 2013 (Rounds 2 to 6). At the end of
+2013 the ESS became a European Research Infrastructure Consortium, in
+which each country funds its own participation. Ukraine did not take
+part in Rounds 7 to 9, so the last measurement before the gap was taken
+in July and August 2013, three and a half months before Euromaidan began
+on 21 November 2013. The series resumed in January 2022, when the
+national team fielded the Round 10 questionnaire with a grant from the
+International Renaissance Foundation and the Embassy of Sweden in
+Ukraine. The Kyiv International Institute of Sociology (KIIS) conducted
+the interviews, which ended on 8 February 2022, sixteen days before the
+invasion of 24 February. The ESS released these data as a related study,
+outside the integrated Round 10 file, because the full ESS methodology
+could not be applied.\footnote{Ukraine was not a member of the ESS ERIC
+  in 2022, so the survey was organised and funded by the national team
+  rather than through the central ESS process, and the ESS released it
+  as a related study. The questionnaire items on values, the
+  face-to-face mode and the probability sampling are those of the ESS,
+  as in the other two rounds used here. {[}AUTHOR: confirm against the
+  ESS documentation of the related study which parts of the ESS
+  specification were not met.{]}} In the spring of 2022 the General
+Assembly of the ESS invited Ukraine to Rounds 11 to 13 as a guest
+country and waived the participation fee. Round 11 was fielded in 2024
+with funding from the UK Economic and Social Research Council and has
+been part of the integrated ESS file since its edition 4.0. Round 12
+followed in 2025--26 with funding from the Norwegian government (its
+data are not yet released).
+
+The three rounds I use (ESS ERIC 2024) were conducted face-to-face on
+national probability samples of the resident population aged 15 and
+over. Round 6 was in the field from 11 July to 9 August 2013 and covered
+the whole country, including Crimea (n = 115), Donetsk (183) and Luhansk
+(158) oblasts. Round 10 was fielded between 18 January and 8 February
+2022 on the government-controlled territory, without Crimea and with
+partial coverage of Donbas. Round 11 was fielded between 30 April and 3
+July 2024 on the territory the state controlled at that time, without
+the three regions. The analytic sample is the territory common to all
+three rounds, the 23 oblasts present in every round (Crimea and the
+whole of Donetsk and Luhansk oblasts are excluded, including the parts
+of the two oblasts that were surveyed in 2022), which yields 1722
+respondents in 2013, 1423 in January 2022 and 2661 in 2024. All
+comparisons of these three rounds are made on this common territory.
+
+\hypertarget{measuring-values}{%
+\subsubsection{Measuring values}\label{measuring-values}}
+
+Basic values are measured with the 21-item portrait values questionnaire
+of the ESS, whose adequacy for cross-national value measurement was
+established by Davidov, Schmidt and Schwartz (2008). Each item describes
+a person (`It is important to her/him to be rich, to have a lot of money
+and expensive things') and asks how much the respondent resembles that
+person on a six-point scale. I reverse the scale so that 6 means `very
+much like me' and average the items into Schwartz's ten values and four
+value groups. I report these ratings as they are. Where I speak of the
+priority of a value, I mean its rating minus the respondent's own
+average rating of all 21 portraits, which matters when the respondents
+of one round or region give higher answers to every portrait.
+
+Sociologists who compare surveys over time are usually concerned that
+people may attach different meanings to complex social phenomena at
+different moments. In 2005, for instance, Ukrainians could have
+understood security differently from how they understood it in 2022.
+This is usually tested through the relationships between items, from
+Cronbach's alpha to factor analysis and tests of measurement invariance.
+The underlying idea is that the answers to the items of one value should
+cohere, and should cohere in the same way each time. If they do not, the
+findings have to be interpreted differently. In my data such tests do
+show differences over time. A factor model of the four value groups fits
+the three rounds only modestly (CFI = 0.853, RMSEA = 0.064). The items
+relate to their value groups in the same way in each round (ΔCFI =
+−0.003), but the levels of the answers are not fully comparable (ΔCFI =
+−0.015). This difference is driven by two items, `being successful' and
+`a strong government that ensures safety'. Once these two are allowed to
+differ between rounds, the model is within the conventional threshold
+(ΔCFI = −0.008; Appendix Table A9). Reliability is also lower in the
+later rounds: Cronbach's α for conservation falls from 0.74 in 2013 to
+0.57 in 2024 and for openness from 0.78 to 0.63. Since the lack of
+comparability in levels comes from two items, it is reasonable to
+continue with comparisons over time. In the discussion I do not treat
+values as latent variables in the first place and focus on differences
+in the means of observed indicators.
+
+\hypertarget{analytical-approach}{%
+\subsubsection{Analytical approach}\label{analytical-approach}}
+
+The analysis proceeds in five steps. First, I compare the weighted mean
+ratings and priorities of the ten values and the four value groups in
+the three rounds on the common territory, and test the change between
+2013 and January 2022 and between January 2022 and 2024 with weighted
+regressions (H1). Second, I place Ukraine on a value map of Europe from
+2005 to 2024, to see the direction of its path before and after 2013.
+Third, I compare the size and direction of Ukraine's moves with those of
+the other countries of the ESS over the same years and over intervals of
+similar length (H3). Fourth, I decompose the change between 2013 and
+January 2022 into a part due to the changed composition of the samples
+and a remainder (Kitagawa--Oaxaca--Blinder decomposition), and test the
+role of internal displacement and of the loss of territory (H2). Fifth,
+I compare birth cohorts and macro-regions, to see whether the change was
+brought by generational replacement or was concentrated in the regions
+where the political re-orientation after 2014 was sharpest.
+
+\hypertarget{findings}{%
+\subsection{Findings}\label{findings}}
+
+\hypertarget{which-values-matter-most}{%
+\subsubsection{Which values matter
+most}\label{which-values-matter-most}}
+
+Figure 3 shows the mean ratings of the ten values in the three rounds,
+on the 23 oblasts surveyed in all of them. Security is rated highest in
+every round (4.71 in 2013, 4.94 in January 2022 and 4.91 in 2024).
+Benevolence and universalism come next and stay in the first three
+places in every round. The top of the order did not change. What changed
+is the lower part of the order and the distances between the values.
+Power stood in the seventh place in 2013 and in the last place in
+January 2022 and in 2024, while hedonism, self-direction and
+universalism rose. Moreover, power declined considerably: its fall of
+0.44 points is far wider than the change in any other value (Table 3).
+The rest of this section describes this change and tests what can
+explain it.
+
+\begin{figure}
+\centering
+\includegraphics{figures/fig_value_ratings_en.png}
+\caption{Figure 3}
+\end{figure}
+
+\emph{Figure 3. Mean ratings of the ten values in July--August 2013,
+January--February 2022 and May--July 2024, ordered by the rating of
+2013. Scale from 1 (not like me at all) to 6 (very much like me). The 23
+oblasts surveyed in all three rounds (n = 1 641, 1 386 and 2 576). The
+numbers are those of Table 3.}
+
+\hypertarget{ukraine-on-the-value-map-of-europe-since-2005}{%
+\subsubsection{Ukraine on the value map of Europe since
+2005}\label{ukraine-on-the-value-map-of-europe-since-2005}}
+
+The values of Euromaidan were measured while the protest was still going
+on. Oleksii Shestakovskyi was the first to analyse them: on 7--8
+December 2013 an initiative group of Ukrainian sociologists interviewed
+443 protesters in Kyiv and Lviv with the Schwartz questionnaire that the
+ESS also uses, and he published the results with a value map in
+Ukrainska Pravda in January 2014 (Shestakovskyi 2014; Shestakovskii
+2015). Sviatnenko and Vinogradov (2014) analysed the same survey, and
+the data collection is described in both papers. Shestakovskyi concluded
+that the values of the protesters were closer to those of Europeans than
+to those of the average Ukrainian, and called them radicalised
+Europeans. He also wrote that values change slowly and that it is the
+whole country that needs to change. Sviatnenko and Vinogradov expected
+the values of the protesters to spread to the rest of society. Figure 4
+redraws their map of December 2013. The protesters stand next to the
+populations of Sweden, Germany and Denmark, and far from the Ukrainian
+average, which lies among the countries that are low on openness to
+change. These studies describe the protesters at one moment. They could
+not observe what happened to the values of the whole population in the
+years that followed, which I do in this new paper. Inspired by the maps
+of Shestakovskyi and of Sviatnenko and Vinogradov, I draw my own map for
+the population of Ukraine from 2005 to 2024 (Figure 5). It shows the
+shift towards openness to change that their maps hinted at.
+
+\begin{figure}
+\centering
+\includegraphics{figures/fig_euromaidan_map_2013_en.png}
+\caption{Figure 4}
+\end{figure}
+
+\emph{Figure 4. Euromaidan protesters, the population of Ukraine and the
+populations of 17 member states of the European Union on a value map,
+December 2013 (data and map from Shestakovskyi 2014, Shestakovskii 2015,
+and Sviatnenko and Vinogradov 2014). Positions redrawn from Sviatnenko
+and Vinogradov (2014, Figure 2). Protesters: 443 persons interviewed in
+Kyiv and Lviv on 7--8 December 2013. Countries: averages from the
+European Social Survey of 2010--2013 as computed by those authors.
+Horizontal axis: openness to change minus conservation. Vertical axis:
+self-transcendence minus self-enhancement, so that care for others is at
+the top of this map and at the bottom of Figure 5.}
+
+In Schwartz's approach the ten values form four groups, which can be
+drawn as a map with four quadrants. I place Ukraine on such a map
+together with the other countries of the ESS, which are shown where they
+stood in 2023--24 (Figure 5). The horizontal dimension runs from
+conservation to openness to change and the vertical dimension from care
+for others to self-enhancement. In 2005 Ukraine stood in the lower left
+part of the map, on the side of care for others and of conservation.
+Until 2013 it moved up, towards self-enhancement. After Euromaidan it
+made a marked move to the right, from conservation towards openness, and
+it has stayed there since January 2022. In what follows I test which
+variables in the survey help to understand this move.
+
+\begin{figure}
+\centering
+\includegraphics{figures/fig_value_map_ca.png}
+\caption{Figure 5}
+\end{figure}
+
+\emph{Figure 5. Ukraine on the value map of Europe, 2005--2024. Grey
+points are the other 29 countries of Round 11 (2023--24; two-letter
+country codes). Ukraine: hollow points for 2005, 2006, 2009 and 2011,
+filled points for 2013, 2022 and 2024 (n = 1 916 in 2005, 2 102 in 2013,
+1 394 in 2022 and 2 596 in 2024). In January 2022 and in 2024, only the
+territories under the control of the Ukrainian government are in the
+analysis. Recomputing 2013 on those oblasts (n = 1 668) moves the point
+by no more than 0.001 on either dimension. Bars are 95 per cent
+bootstrap intervals (200 resamples of respondents within a
+country-round).}
+
+Which specific values drove this path? Table 2 gives the mean ratings of
+the ten values from 2005 to 2013 on all the territory surveyed in those
+years. Between 2005 and 2013 six of the ten ratings rose and none fell.
+The largest rises were in stimulation (+0.42 points on the six-point
+scale, +13.8 per cent), achievement (+0.40, +11.3 per cent), power
+(+0.32, +8.9 per cent) and hedonism (+0.31, +9.6 per cent);
+self-direction (+0.19) and benevolence (+0.09) rose less. Security,
+conformity, tradition and universalism did not change. Ukrainians of
+2013 rated success, wealth and new experiences higher than Ukrainians of
+2005, and this is the upward move on the map.
+
+\textbf{Table 2. Mean ratings of the ten values in Ukraine, 2005--2013
+(all territory surveyed in each round)}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+Value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2005
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2006
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2009
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2011
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2013
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Change 2005→2013, points
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Change, per cent
+\end{minipage} \\
+\midrule()
+\endhead
+Security & 4.69 & 4.77 & 4.86 & 4.81 & 4.73 & +0.05 & +1.0 \\
+Conformity & 4.13 & 4.22 & 4.28 & 4.12 & 4.15 & +0.02 & +0.4 \\
+Tradition & 4.08 & 4.15 & 4.04 & 4.02 & 4.07 & −0.01 & −0.3 \\
+Benevolence & 4.42 & 4.55 & 4.54 & 4.50 & 4.52 & +0.09* & +2.1 \\
+Universalism & 4.51 & 4.61 & 4.61 & 4.52 & 4.47 & −0.04 & −0.8 \\
+Self-direction & 3.95 & 4.14 & 4.23 & 4.07 & 4.14 & +0.19*** & +4.9 \\
+Stimulation & 3.03 & 3.22 & 3.30 & 3.26 & 3.45 & +0.42*** & +13.8 \\
+Hedonism & 3.23 & 3.31 & 3.37 & 3.35 & 3.54 & +0.31*** & +9.6 \\
+Achievement & 3.50 & 3.67 & 3.82 & 3.79 & 3.90 & +0.40*** & +11.3 \\
+Power & 3.63 & 3.79 & 3.86 & 3.87 & 3.96 & +0.32*** & +8.9 \\
+\bottomrule()
+\end{longtable}
+
+\emph{Mean ratings on the scale from 1 (not like me at all) to 6 (very
+much like me), weighted with the ESS post-stratification weight;
+respondents with at least 16 valid items (n = 1 916 in 2005 and 2 102 in
+2013). Per cent: change relative to 2005. } p \textless{} 0.05, ** p
+\textless{} 0.01, *** p \textless{} 0.001 (weight-only standard
+errors).*
+
+\hypertarget{change-after-euromaidan-and-after-the-invasion}{%
+\subsubsection{Change after Euromaidan and after the
+invasion}\label{change-after-euromaidan-and-after-the-invasion}}
+
+Table 3 shows the three rounds on the 23 oblasts surveyed in all of
+them. Between July 2013 and January 2022 the rating of power fell from
+3.95 to 3.52, by 0.44 points or 11 per cent, which is the largest change
+of any value. Achievement fell by 0.12 points. Hedonism (+0.27 points,
++7.5 per cent), universalism (+0.25, +5.6 per cent), self-direction
+(+0.24, +5.9 per cent), security (+0.22, +4.7 per cent) and benevolence
+(+0.16, +3.5 per cent) rose, and stimulation rose a little (+0.11, p =
+0.04). Conformity and tradition did not change. In terms of the four
+groups, self-enhancement fell by 0.28 points, self-transcendence and
+openness to change rose by 0.20 and 0.21, and conservation rose slightly
+(+0.07) because of security. This is the move to the right on the map,
+and the fall of power accounts for 53 per cent of it.
+
+Respondents of January 2022 gave somewhat higher answers to all 21
+portraits than respondents of 2013 (+0.08 points on average, p = 0.010).
+The last two columns of Table 3 therefore give the change in priority,
+the rating of a value relative to the respondent's own average. In
+priorities, 11 of the 14 indicators changed between 2013 and January
+2022: power, achievement and conformity lost priority, and universalism,
+hedonism, self-direction, security and benevolence gained it. Between
+January 2022 and May--July 2024 no rating changed by more than 0.10
+points, and none of the 14 indicators changed in priority.
+
+\textbf{Table 3. Mean ratings of the ten values and the four value
+groups in July--August 2013, January--February 2022 and May--July 2024,
+and their change (23 oblasts surveyed in all three rounds)}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 18\tabcolsep) * \real{0.1000}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+Indicator
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2013
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Jan 2022
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2024
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Change 2013→22, points
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Per cent
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Change 2022→24, points
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Per cent
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Change in priority 2013→22
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Change in priority 2022→24
+\end{minipage} \\
+\midrule()
+\endhead
+Security & 4.71 & 4.94 & 4.91 & +0.22*** & +4.7 & −0.03 & −0.5 &
++0.15*** & +0.03 \\
+Conformity & 4.17 & 4.12 & 4.10 & −0.05 & −1.2 & −0.01 & −0.3 & −0.13**
+& +0.04 \\
+Tradition & 4.09 & 4.13 & 4.09 & +0.04 & +1.0 & −0.04 & −0.9 & −0.03 &
++0.02 \\
+Benevolence & 4.52 & 4.68 & 4.62 & +0.16*** & +3.5 & −0.06 & −1.3 &
++0.08** & −0.01 \\
+Universalism & 4.48 & 4.72 & 4.69 & +0.25*** & +5.6 & −0.03 & −0.7 &
++0.17*** & +0.02 \\
+Self-direction & 4.15 & 4.39 & 4.31 & +0.24*** & +5.9 & −0.09* & −1.9 &
++0.17*** & −0.03 \\
+Stimulation & 3.47 & 3.59 & 3.48 & +0.11* & +3.2 & −0.10* & −2.9 & +0.04
+& −0.05 \\
+Hedonism & 3.53 & 3.79 & 3.74 & +0.27*** & +7.5 & −0.05 & −1.3 &
++0.19*** & +0.00 \\
+Achievement & 3.93 & 3.81 & 3.71 & −0.12* & −3.1 & −0.10* & −2.5 &
+−0.20*** & −0.04 \\
+Power & 3.95 & 3.52 & 3.46 & −0.44*** & −11.1 & −0.05 & −1.5 & −0.51***
+& +0.00 \\
+Conservation & 4.32 & 4.39 & 4.37 & +0.07* & +1.6 & −0.03 & −0.6 & −0.01
+& +0.03 \\
+Openness to change & 3.72 & 3.92 & 3.84 & +0.21*** & +5.6 & −0.08* &
+−2.0 & +0.13*** & −0.03 \\
+Self-transcendence & 4.50 & 4.70 & 4.65 & +0.20*** & +4.5 & −0.05 & −1.0
+& +0.13*** & +0.01 \\
+Self-enhancement & 3.94 & 3.66 & 3.59 & −0.28*** & −7.1 & −0.07 & −2.0 &
+−0.36*** & −0.02 \\
+\bottomrule()
+\end{longtable}
+
+\emph{Mean ratings on the scale from 1 (not like me at all) to 6 (very
+much like me); n = 1 641, 1 386 and 2 576 respondents with at least 17
+valid items. Per cent: change relative to the earlier round. Priority:
+the rating minus the respondent's own mean rating of all 21 portraits.
+Weights: ESS post-stratification weights in 2013 and January 2022, the
+official ESS design weight in 2024 (Appendix Tables A11 and A12 repeat
+the estimates under other weights). } p \textless{} 0.05, ** p
+\textless{} 0.01, *** p \textless{} 0.001 (weight-only standard
+errors).*
+
+\hypertarget{was-the-change-unusual-ukraine-compared-with-other-european-countries}{%
+\subsubsection{Was the change unusual? Ukraine compared with other
+European
+countries}\label{was-the-change-unusual-ukraine-compared-with-other-european-countries}}
+
+A change of this size over eight and a half years could still be
+ordinary. Values may drift in every country, and a longer interval
+leaves more room for drift. To judge whether Ukraine's change was
+unusual (H3), I compare it with the moves of the other countries of the
+ESS on the same value map (Figure 5), measured as the distance between a
+country's positions in two rounds.
+
+Over intervals of 7.5 to 10.5 years, the 30 other countries with at
+least two such rounds give 230 country intervals. Their average move is
+0.25 and their median 0.21. Ukraine's move between 2013 and January 2022
+is 0.49, larger than 93 per cent of them (Figure 6a). Its move between
+2005 and 2013, 0.44, was also large, but it went the other way: before
+2013 Ukraine moved towards self-enhancement, and after 2013 it turned
+back and moved further than it had come. Of the 24 countries whose path
+on the map reversed its direction at some point, only Portugal and
+Lithuania reversed by more. The change after 2013 is therefore not a
+continuation of a trend but a change of direction, as H3 expects.
+
+Many European countries moved in the same years. Eighteen other
+countries were surveyed in both Round 6 (2012--13) and Round 10
+(2020--22). Their average move was 0.32, and three of them moved further
+than Ukraine (Italy 0.56, Great Britain 0.52 and Portugal 0.50).
+Thirteen of the 18 moved in roughly the same direction as Ukraine, so
+part of Ukraine's change belongs to a European drift. Net of the average
+European move, however, Ukraine's move is still 0.31, larger than the
+median move of a European country over a whole decade.
+
+The values behind the move make the difference clearer (Figure 7).
+Between Round 6 and Round 10 the priority of power fell by 0.52 points
+in Ukraine, the largest fall among the 19 countries, against an average
+of −0.07 in the other 18 (the next largest fall is Lithuania's, −0.40).
+The priority of security rose in Ukraine by 0.12 points, while it fell
+in every one of the 18 other countries (average −0.10). Universalism
+(+0.17 against +0.05 on average) and self-direction (+0.17 against
++0.06) gained more priority in Ukraine than in all but one and all but
+three of the other countries. The combination of a sharp fall in power
+with a rise in security, against the European trend in security, is
+specific to Ukraine.
+
+After the invasion the comparison points the other way. Between
+consecutive rounds no more than three years apart, the 207 country
+intervals give an average move of 0.13 and a median of 0.10. Ukraine's
+move between January 2022 and 2024 is 0.06, smaller than 82 per cent of
+them (Figure 6b), and smaller than the move of 18 of the 20 other
+countries between Round 10 and Round 11. By the summer of 2024 Ukraine's
+values had moved less than the values of a typical European country over
+two years.
+
+\begin{figure}
+\centering
+\includegraphics{figures/fig_moves_compared_en.png}
+\caption{Figure 6}
+\end{figure}
+
+\emph{Figure 6. Distance moved on the value map of Figure 5. (a) Moves
+of the other ESS countries over intervals of 7.5 to 10.5 years (230
+country intervals, 30 countries) and Ukraine's moves between 2005 and
+2013 and between 2013 and January 2022. (b) Moves of the other countries
+between consecutive rounds no more than three years apart (207
+intervals) and Ukraine's move between January 2022 and 2024. Positions
+of Ukraine are computed on all the territory surveyed in each round.}
+
+\begin{figure}
+\centering
+\includegraphics{figures/fig_power_security_countries_en.png}
+\caption{Figure 7}
+\end{figure}
+
+\emph{Figure 7. Change in the priority of power (a) and security (b)
+between ESS Round 6 (2012--13) and Round 10 (2020--22), the 19 countries
+surveyed in both rounds. Priority: the rating of the value minus the
+respondent's own mean rating of all 21 portraits. Ukraine in red;
+Ukraine is computed on all the territory surveyed in each round.
+Fieldwork of Round 10 in most countries took place during the COVID-19
+pandemic.}
+
+\hypertarget{what-social-variables-drive-the-change}{%
+\subsubsection{What social variables drive the
+change}\label{what-social-variables-drive-the-change}}
+
+Values changed in the eight and a half years after 2013, and the
+invasion then changed little. What stands behind the first change? The
+first potential explanation is that the people interviewed in 2022 were
+different people. In the observable sense, they were: the share of
+respondents with higher education rose from 27 per cent in 2013 to 35
+per cent in January 2022 (and 31 per cent in 2024), and the unweighted
+mean age rose from 48.7 to 51.5 years across the three rounds. Part of
+this rise may reflect the expansion of higher education in Ukraine and
+part the selectivity of who agreed to be interviewed; whichever it is,
+the decomposition below holds education constant.
+
+In social science it is difficult to establish what drives a change in
+the averages of cross-sectional surveys. One method in the literature is
+the Kitagawa--Oaxaca--Blinder decomposition (Kitagawa 1955; Oaxaca 1973;
+Blinder 1973; Jann 2008). In the context of this paper, given the
+variables available in the ESS, this method takes the total change in a
+mean and sets next to it the part that is attributable to changes in the
+distribution of age, sex, education, income decile, settlement type,
+macro-region, employment and marital status. Figure 8 shows the two side
+by side. For universalism the mean rating rose by 0.25 points, and the
+part due to composition is +0.01 (95 per cent bootstrap interval from
+−0.02 to +0.04). For power the mean fell by 0.44 points, and composition
+accounts for −0.03 (95 per cent interval from −0.07 to +0.01). Across
+the ten values and the four groups the largest compositional part is
+0.06 points. The change in averages is therefore driven by something
+other than who was in the sample. A fuller accounting, reported in
+Appendix B, adds occupation, work status, household size, language
+spoken at home, denomination, religiosity and vote in the last national
+election, and these explain little as well.
+
+\begin{figure}
+\centering
+\includegraphics{figures/fig_composition_en.png}
+\caption{Figure 8}
+\end{figure}
+
+\emph{Figure 8. Change in the mean ratings of the ten values between
+July 2013 and January 2022 (grey) and the part of it that is due to the
+changed composition of the sample by age, sex, education, income,
+settlement type, macro-region, employment and marital status (blue, with
+95 per cent bootstrap intervals).}
+
+Respondents who were displaced within Ukraine after 24 February 2022
+(147 of them answered the questions on values in 2024) differ from the
+others on 3 of the 14 indicators once demographic characteristics and
+the region of origin are controlled. Excluding them changes no estimate
+of change by more than 0.011 standard deviations (Table A6, Figure A1).
+The round of January 2022 was fielded before the invasion, so
+displacement caused by the invasion cannot affect the comparison of 2013
+with 2022. For the comparison of 2022 with 2024, the result means that
+the people who had to leave their homes after the invasion hold much the
+same values as those who did not, and that their presence in the 2024
+sample does not produce the stability found for that period. Emigration
+abroad cannot be measured with these data.
+
+\begin{figure}
+\centering
+\includegraphics{figures/fig_cohorts_en.png}
+\caption{Figure 9}
+\end{figure}
+
+\emph{Figure 9. Mean ratings of the four value groups by year of birth
+in the three ESS rounds (six-point scale; 23 oblasts surveyed in all
+three rounds; the smallest group has 56 respondents).}
+
+The second potential explanation is generational. Figure 9 shows the
+four value groups by year of birth, and the cohorts show similar trends.
+Between 2013 and January 2022 the rating of self-enhancement fell in all
+five cohorts, and the rating of self-transcendence rose in all five.
+Openness to change rose in four of the five cohorts (not among people
+born in 1980--94), and conservation rose in four of the five (not among
+those born in 1995 or later). This indicates that the value change is
+more a period effect than a cohort effect. Whether an average Ukrainian
+was born before 1950, in the 1970s or after 1995, openness to change
+increased its ranking for them in almost every cohort.
+
+\hypertarget{is-the-change-the-same-across-regions}{%
+\subsubsection{Is the change the same across
+regions?}\label{is-the-change-the-same-across-regions}}
+
+The last potential explanation is regional. If the change in values is a
+by-product of the political re-orientation after 2014, it should be
+largest in the South and East, where orientations towards Russia were
+strongest before 2014 (see the section on the Ukrainian case). I group
+the 23 oblasts surveyed in all three rounds into four macro-regions:
+West (Chernivtsi, Ivano-Frankivsk, Khmelnytskyi, Lviv, Rivne, Ternopil,
+Volyn and Zakarpattia), Centre (Cherkasy, Chernihiv, Kirovohrad, Kyiv
+oblast, Poltava, Sumy, Vinnytsia, Zhytomyr and the city of Kyiv), South
+(Kherson, Mykolaiv, Odesa and Zaporizhzhia) and East (Dnipropetrovsk and
+Kharkiv). Crimea and Donetsk and Luhansk oblasts are not part of the
+comparison.
+
+Respondents in the West and in the East gave higher answers to all
+portraits in January 2022 than in 2013 (+0.25 and +0.19 points), and
+respondents in the Centre and South did not, so I compare the regions on
+priorities (Figure 10). Self-enhancement lost priority in all four
+macro-regions: by 0.33 points in the West, 0.36 in the Centre, 0.54 in
+the South and 0.20 in the East. The fall is largest in the South and
+smallest in the East, so it is not concentrated where the re-orientation
+after 2014 was sharpest. The regions did not move identically either.
+Self-transcendence and openness to change gained priority in the West,
+Centre and South and did not change in the East.
+
+\begin{figure}
+\centering
+\includegraphics{figures/fig_regions_en.png}
+\caption{Figure 10}
+\end{figure}
+
+\emph{Figure 10. Change in the priority of the four value groups between
+July 2013 and January 2022 by macro-region, in points, with 95 per cent
+intervals. The priority of a value group is its rating minus the
+respondent's own average rating of all 21 portraits. Macro-regions are
+groups of oblasts: West (8 oblasts), Centre (9, with the city of Kyiv),
+South (4) and East (2: Dnipropetrovsk and Kharkiv). Crimea and Donetsk
+and Luhansk oblasts are excluded because they were not surveyed in all
+three rounds.}
+
+\hypertarget{discussion-and-conclusion}{%
+\subsection{Discussion and Conclusion}\label{discussion-and-conclusion}}
+
+Table 4 sets the hypotheses against the results.
+
+\textbf{Table 4. The hypotheses and the results}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+Hypothesis
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Result
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Evidence
+\end{minipage} \\
+\midrule()
+\endhead
+H1 & Supported & Largest change in a rating: 0.44 points between 2013
+and January 2022 and 0.10 between January 2022 and 2024. Priorities
+changed for 11 of 14 indicators in the first interval and for none in
+the second. The two intervals are unequal: eight and a half years and
+less than two and a half. \\
+H2 & Not supported & The changed composition of the sample by age, sex,
+education, income, settlement type, macro-region, employment and marital
+status accounts for at most 0.06 points of the change in any indicator
+(Figure 4). Excluding the internally displaced changes no estimate by
+more than 0.011 SD, and the exit of Crimea and Donbas from the sample by
+no more than 0.028 SD (Appendix Tables A5 and A6). Emigration is not
+measured. \\
+H3 & Supported & The change of 2013--2022 reversed the direction of
+Ukraine's path before 2013. Ukraine's move on the value map (0.49) is
+larger than 93 per cent of the moves of other ESS countries over
+intervals of similar length; net of the average European move in the
+same years it is 0.31. The fall in the priority of power was the largest
+among 19 countries, and security gained priority in Ukraine while it
+lost it in all 18 others (Figures 6 and 7). After the invasion,
+Ukraine's move was smaller than 82 per cent of two-year moves in
+Europe. \\
+\bottomrule()
+\end{longtable}
+
+Between 2013 and January 2022 ordinary Ukrainians changed not only their
+politics but their basic values: the rating of power fell by 11 per
+cent, and the ratings of universalism and self-direction rose by 5.6 and
+5.9 per cent. My analysis shows that this change is not explained by the
+observed composition of the samples, is not produced by displacement or
+by the loss of Crimea and Donbas from the sample, and is not
+concentrated in any one region or generation. It was also unusual in
+Europe: few countries moved as far over a comparable interval, and none
+combined so sharp a fall in power with a rise in security. It seems that
+the change from 2013 to 2022 took place within cohorts and across the
+country. Russia's full-scale invasion, despite a far greater intensity
+of threat, had not moved values by the summer of 2024. This can be
+explained either by a lack of time for such change, since less than two
+and a half years had passed, or by the fact that Ukraine was already on
+a path of substantial change, which another stage of the war, even a
+major one, did not alter.
+
+Euromaidan was a long experience of ordinary citizens acting together
+against corruption and arbitrary power and for dignity. A fall in the
+importance of power and a rise in universalism and self-direction fit
+that experience better than they fit threat alone, because threat
+predicts a rise in security and conformity. But, as described above, the
+post-Euromaidan period contained more than the protests: the war in
+Donbas, reforms and closer ties with the European Union, any of which
+could have moved values in the long term. The rise in security fits the
+war in Donbas, and the fall in power and the rise in universalism and
+self-direction fit the protests and the turn towards Europe; my data
+cannot separate these influences. The data show that self-enhancement
+lost importance in every birth cohort, most of all among people born in
+1950--64 and in 1980--94, so the change was not brought in by younger
+people replacing older ones. It also lost priority in every macro-region
+of the territory surveyed throughout.
+
+To conclude, between 2013 and 2024 Ukrainians changed not only their
+political orientations but their basic values, and the change came
+before Russia's full-scale invasion, in the period that Euromaidan
+opened. On the territory surveyed throughout it reached every
+macro-region and every birth cohort, and it cannot be reduced to a
+changed population, to displacement or to the loss of territory. After
+the invasion I find no further change in values by the summer of 2024,
+although change may still occur later.
+
+\hypertarget{references}{%
+\subsection{References}\label{references}}
+
+Akaliyski, P., \& Reeskens, T. (2024). Ukrainian values: Between the
+Slavic-Orthodox legacy and Europe's allure. European Societies, 26(2),
+522--551. https://doi.org/10.1080/14616696.2023.2206901
+
+Bardi, A., \& Goodwin, R. (2011). The dual route to value change:
+Individual processes and cultural moderators. Journal of Cross-Cultural
+Psychology, 42(2), 271--287. https://doi.org/10.1177/0022022110396916
+
+Beissinger, M. R. (2013). The semblance of democratic revolution:
+Coalitions in Ukraine's Orange Revolution. American Political Science
+Review, 107(3), 574--592. https://doi.org/10.1017/S0003055413000294
+
+Blinder, A. S. (1973). Wage discrimination: Reduced form and structural
+estimates. The Journal of Human Resources, 8(4), 436.
+https://doi.org/10.2307/144855
+
+Daniel, E., Fortuna, K., Thrun, S. K., Cioban, S., \& Knafo, A. (2013).
+Brief report: Early adolescents' value development at war time. Journal
+of Adolescence, 36(4), 651--655.
+https://doi.org/10.1016/j.adolescence.2013.03.009
+
+Davidov, E., Schmidt, P., \& Schwartz, S. H. (2008). Bringing values
+back in: The adequacy of the European Social Survey to measure values in
+20 countries. Public Opinion Quarterly, 72(3), 420--445.
+https://doi.org/10.1093/poq/nfn035
+
+Dinesen, P. T., \& Jæger, M. M. (2013). The effect of terror on
+institutional trust: New evidence from the 3/11 Madrid terrorist attack.
+Political Psychology, 34(6), 917--926.
+https://doi.org/10.1111/pops.12025
+
+European Social Survey ERIC. (2024). ESS Round 6 (2012/13), Round 10
+(2020/22) and Round 11 (2023/24) data files, Ukraine. Sikt -- Norwegian
+Agency for Shared Services in Education and Research.
+
+Firebaugh, G. (1989). Methods for estimating cohort replacement effects.
+Sociological Methodology, 19, 243--262. https://doi.org/10.2307/270954
+
+Gerber, T. P., Torrisi, O., \& Brik, T. (2026). The societal
+consequences of war: Social science perspectives and findings from
+Ukraine. Sociology Compass, 20(7), e70231.
+https://doi.org/10.1111/soc4.70231
+
+Inglehart, R. (1990). Culture Shift in Advanced Industrial Society.
+Princeton: Princeton University Press.
+https://doi.org/10.1515/9780691186740
+
+Inglehart, R., \& Baker, W. E. (2000). Modernization, cultural change,
+and the persistence of traditional values. American Sociological Review,
+65(1), 19--51. https://doi.org/10.2307/2657288
+
+Jann, B. (2008). The Blinder--Oaxaca decomposition for linear regression
+models. The Stata Journal, 8(4), 453--479.
+https://doi.org/10.1177/1536867X0800800401
+
+Karakai, D., \& Hatsko, V. (2026). Nothing ever happened? Attitude
+stability and change in Ukraine before and during the full-scale Russian
+invasion. SocArXiv preprint. https://doi.org/10.31235/osf.io/gxm6b\_v1
+
+Karakai, D., \& Moskotina, R. (2025). Existential upheavals: Tracing
+war's immediate effect on individual religiosity in Ukraine. Social
+Compass, 72(1), 66--85. https://doi.org/10.1177/00377686241311421
+
+Karakai, D., Hatsko, V., Moskotina, R., Shyrokykh, K., Brik, T., \&
+Darkovich, A. (2026a). United in trust: Ukrainian attitudes to the
+European Parliament after the Russian invasion (2022). Europe-Asia
+Studies, 1--35. https://doi.org/10.1080/09668136.2026.2682218
+
+Karakai, D., Moskotina, R., Brik, T., \& Dembitskyi, S. (2026b).
+Bridging the gap: A mediation analysis of war exposure, feeling of
+insecurity and religiosity. Journal for the Scientific Study of
+Religion, 65(2), 307--322. https://doi.org/10.1111/jssr.70037
+
+Kitagawa, E. M. (1955). Components of a difference between two rates.
+Journal of the American Statistical Association, 50(272), 1168--1194.
+https://doi.org/10.2307/2281213
+
+Kulyk, V. (2016). National identity in Ukraine: Impact of Euromaidan and
+the war. Europe-Asia Studies, 68(4), 588--608.
+https://doi.org/10.1080/09668136.2016.1174980
+
+Mueller, J. E. (1970). Presidential popularity from Truman to Johnson.
+American Political Science Review, 64(1), 18--34.
+https://doi.org/10.2307/1955610
+
+Oaxaca, R. (1973). Male-female wage differentials in urban labor
+markets. International Economic Review, 14(3), 693.
+https://doi.org/10.2307/2525981
+
+Onuch, O. (2014). Mapping Mass Mobilization: Understanding Revolutionary
+Moments in Argentina and Ukraine. Basingstoke: Palgrave Macmillan.
+https://doi.org/10.1057/9781137409775
+
+Onuch, O. (2015a). EuroMaidan protests in Ukraine: Social media versus
+social networks. Problems of Post-Communism, 62(4), 217--235.
+https://doi.org/10.1080/10758216.2015.1037676
+
+Onuch, O. (2015b). `Facebook helped me do it': Understanding the
+EuroMaidan protester `tool-kit'. Studies in Ethnicity and Nationalism,
+15(1), 170--184. https://doi.org/10.1111/sena.12129
+
+Onuch, O. (2022a). Why Ukrainians are rallying around democracy. Journal
+of Democracy, 33(4), 37--46. https://doi.org/10.1353/jod.2022.0045
+
+Onuch, O. (2024). Fighting for Europe: The EU's democratic pull
+phenomenon in Ukraine, Poland and Belarus. JCMS: Journal of Common
+Market Studies, 62(6), 1423--1447. https://doi.org/10.1111/jcms.13699
+
+Onuch, O., \& Hale, H. E. (2022). The Zelensky Effect. London: Hurst
+(also Oxford University Press, 2023).
+
+Onuch, O., \& Sasse, G. (2016). The Maidan in movement: Diversity and
+the cycles of protest. Europe-Asia Studies, 68(4), 556--587.
+https://doi.org/10.1080/09668136.2016.1159665
+
+Polavieja, J. G. (2015). Capturing culture. American Sociological
+Review, 80(1), 166--191. https://doi.org/10.1177/0003122414562600
+
+Pop-Eleches, G., Robertson, G., \& Rosenfeld, B. (2022). Protest
+participation and attitude change: Evidence from Ukraine's Euromaidan
+Revolution. The Journal of Politics, 84(2), 625--638.
+https://doi.org/10.1086/716302
+
+Sasse, G., \& Lackner, A. (2018). War and identity: The case of the
+Donbas in Ukraine. Post-Soviet Affairs, 34(2--3), 139--157.
+https://doi.org/10.1080/1060586X.2018.1452209
+
+Schwartz, S. H. (1992). Universals in the content and structure of
+values: Theoretical advances and empirical tests in 20 countries.
+Advances in Experimental Social Psychology, 25, 1--65.
+https://doi.org/10.1016/S0065-2601(08)60281-6
+
+Schwartz, S. H. (2012). An overview of the Schwartz theory of basic
+values. Online Readings in Psychology and Culture, 2(1).
+https://doi.org/10.9707/2307-0919.1116
+
+Schwartz, S. H., \& Bardi, A. (1997). Influences of adaptation to
+communist rule on value priorities in Eastern Europe. Political
+Psychology, 18(2), 385--410. https://doi.org/10.1111/0162-895X.00062
+
+Shestakovskii, A. (2015). Radicalized Europeans? The values of
+Euromaidan participants and prospects for the development of society.
+Russian Politics \& Law, 53(3), 37--67.
+https://doi.org/10.1080/10611940.2015.1053784
+
+Shestakovskyi, O. (2014, 14 January). Radykalizovani yevropeitsi:
+tsinnosti Yevromaidanu v porivnianni z yevropeiskymy {[}Radicalised
+Europeans: The values of Euromaidan compared with European ones{]}.
+Ukrainska Pravda. https://www.pravda.com.ua/articles/2014/01/14/7009459/
+
+Sortheix, F. M., Parker, P. D., Lechner, C. M., \& Schwartz, S. H.
+(2019). Changes in young Europeans' values during the global financial
+crisis. Social Psychological and Personality Science, 10(1), 15--25.
+https://doi.org/10.1177/1948550617732610
+
+Sundberg, R. (2016). Value stability and change in an ISAF contingent.
+Journal of Personality, 84(1), 91--101.
+https://doi.org/10.1111/jopy.12142
+
+Sviatnenko, S., \& Vinogradov, A. (2014). Euromaidan values from a
+comparative perspective. Social, Health, and Communication Studies
+Journal, 1(1), 41--61.
+https://journals.macewan.ca/shcsjournal/article/view/251
+
+Tucker, J. A. (2007). Enough! Electoral fraud, collective action
+problems, and post-communist colored revolutions. Perspectives on
+Politics, 5(3), 535--551. https://doi.org/10.1017/S1537592707071538
+
+Verkasalo, M., Goodwin, R., \& Bezmenova, I. (2006). Values following a
+major terrorist incident: Finnish adolescent and student values before
+and after September 11, 2001. Journal of Applied Social Psychology,
+36(1), 144--160. https://doi.org/10.1111/j.0021-9029.2006.00007.x
+
+\hypertarget{appendix-a-full-tables}{%
+\subsection{Appendix A: Full Tables}\label{appendix-a-full-tables}}
+
+\emph{Tables A1 to A12 report the analysis on priorities (person-centred
+scores: the rating of a value minus the respondent's own mean rating of
+all 21 portraits), with change expressed as Cohen's d, the difference
+between two means divided by their pooled standard deviation.}
+
+\textbf{Table A1. Weighted means and standardised changes, common
+territory of 23 regions (person-centred scores; n = 1640, 1386, 2575)}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 12\tabcolsep) * \real{0.1429}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+Indicator
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2013
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Jan 2022
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2024
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+d 2013→22
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+d 2022→24
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+d 2013→24
+\end{minipage} \\
+\midrule()
+\endhead
+Conformity & 0.048 & −0.079 & −0.037 & −0.13** & 0.04 & −0.09** \\
+Tradition & −0.031 & −0.066 & −0.050 & −0.03 & 0.01 & −0.02 \\
+Security & 0.595 & 0.741 & 0.769 & 0.17*** & 0.03 & 0.20*** \\
+Benevolence & 0.401 & 0.482 & 0.475 & 0.11** & −0.01 & 0.10** \\
+Universalism & 0.356 & 0.529 & 0.552 & 0.26*** & 0.03 & 0.29*** \\
+Self-direction & 0.029 & 0.196 & 0.164 & 0.20*** & −0.04 & 0.16*** \\
+Stimulation & −0.644 & −0.607 & −0.658 & 0.03 & −0.04 & −0.01 \\
+Hedonism & −0.593 & −0.404 & −0.401 & 0.18*** & 0.00 & 0.18*** \\
+Achievement & −0.191 & −0.390 & −0.430 & −0.21*** & −0.04 & −0.26*** \\
+Power & −0.165 & −0.679 & −0.677 & −0.56*** & 0.00 & −0.56*** \\
+Conservation & 0.205 & 0.199 & 0.227 & −0.01 & 0.04 & 0.04 \\
+Openness to change & −0.403 & −0.272 & −0.298 & 0.20*** & −0.04 &
+0.16*** \\
+Self-transcendence & 0.378 & 0.506 & 0.514 & 0.23*** & 0.01 & 0.24*** \\
+Self-enhancement & −0.178 & −0.535 & −0.553 & −0.49*** & −0.02 &
+−0.53*** \\
+\bottomrule()
+\end{longtable}
+
+\emph{Weights: ESS post-stratification weights in 2013 and 2022,
+official ESS design weights in 2024. Cohen's d on the pooled SD; } p
+\textless{} 0.05, ** p \textless{} 0.01, *** p \textless{} 0.001
+(weight-only standard errors, no multiplicity correction; design-based
+errors for 2022→24 are in Table A10).*
+
+\textbf{Table A2. Test of equality of the two period shifts (weighted;
+robust SE)}
+
+\begin{longtable}[]{@{}lllll@{}}
+\toprule()
+Indicator & d 2013→22 & d 2022→24 & Difference of shifts (raw) & p \\
+\midrule()
+\endhead
+Conformity & −0.13** & 0.04 & −0.169 & 0.021 \\
+Tradition & −0.03 & 0.02 & −0.051 & 0.497 \\
+Security & 0.17*** & 0.03 & 0.119 & 0.044 \\
+Benevolence & 0.10** & −0.01 & 0.088 & 0.097 \\
+Universalism & 0.25*** & 0.03 & 0.150 & 0.002 \\
+Self-direction & 0.19*** & −0.04 & 0.199 & 0.001 \\
+Stimulation & 0.03 & −0.05 & 0.087 & 0.268 \\
+Hedonism & 0.17*** & 0.00 & 0.185 & 0.013 \\
+Achievement & −0.21*** & −0.04 & −0.158 & 0.019 \\
+Power & −0.52*** & 0.00 & −0.517 & 0.000 \\
+Conservation & −0.01 & 0.04 & −0.033 & 0.450 \\
+Openness to change & 0.20*** & −0.04 & 0.158 & 0.001 \\
+Self-transcendence & 0.22*** & 0.01 & 0.119 & 0.003 \\
+Self-enhancement & −0.47*** & −0.02 & −0.339 & 0.000 \\
+\bottomrule()
+\end{longtable}
+
+\emph{H0: shift 2013→Jan 2022 equals shift Jan 2022→2024. Columns 2 and
+3 are standardised shifts (Cohen's d); column 4 is the difference of the
+two shifts in person-centred scale points, and the p-value refers to
+it.}
+
+\textbf{Table A3. Minimum detectable effect for the transition January
+2022→2024 (α = 0.05, power 0.80)}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 14\tabcolsep) * \real{0.1250}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+Indicator
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+n Jan 2022
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+n 2024
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Effective n 2022
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Effective n 2024
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+MDE d (unweighted)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+MDE d (weighted)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Observed d
+\end{minipage} \\
+\midrule()
+\endhead
+Conformity & 1384 & 2575 & 1062 & 1966 & 0.093 & 0.107 & 0.041 \\
+Tradition & 1386 & 2576 & 1064 & 1967 & 0.093 & 0.107 & 0.015 \\
+Security & 1385 & 2574 & 1063 & 1966 & 0.093 & 0.107 & 0.033 \\
+Benevolence & 1385 & 2575 & 1063 & 1966 & 0.093 & 0.107 & −0.009 \\
+Universalism & 1386 & 2576 & 1064 & 1967 & 0.093 & 0.107 & 0.034 \\
+Self-direction & 1386 & 2574 & 1064 & 1966 & 0.093 & 0.107 & −0.037 \\
+Stimulation & 1385 & 2573 & 1063 & 1965 & 0.093 & 0.107 & −0.045 \\
+Hedonism & 1386 & 2576 & 1064 & 1967 & 0.093 & 0.107 & 0.003 \\
+Achievement & 1382 & 2574 & 1060 & 1966 & 0.093 & 0.107 & −0.041 \\
+Power & 1386 & 2575 & 1064 & 1966 & 0.093 & 0.107 & 0.002 \\
+Conservation & 1386 & 2576 & 1064 & 1967 & 0.093 & 0.107 & 0.045 \\
+Openness to change & 1386 & 2576 & 1064 & 1967 & 0.093 & 0.107 &
+−0.041 \\
+Self-transcendence & 1386 & 2576 & 1064 & 1967 & 0.093 & 0.107 &
+0.014 \\
+Self-enhancement & 1386 & 2576 & 1064 & 1967 & 0.093 & 0.107 & −0.024 \\
+\bottomrule()
+\end{longtable}
+
+\emph{Effective n by Kish. Observed d as in Table A1 (three decimals).}
+
+\textbf{Table A4. Decomposition of the 2013→January 2022 change:
+observed composition (Kitagawa--Oaxaca--Blinder, two-fold pooled,
+weighted) and Firebaugh cohort decomposition (weighted)}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+Indicator
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Change 2013→22
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Compositional part (KOB) {[}95\% CI{]}
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Share
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Within-cohort
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Cohort replacement
+\end{minipage} \\
+\midrule()
+\endhead
+Conformity & −0.124 & 0.037 {[}0.005; 0.070{]} & -30\% & −0.076 &
+−0.049 \\
+Tradition & −0.034 & 0.051 {[}0.012; 0.092{]} & --- & 0.057 & −0.090 \\
+Security & 0.145 & 0.005 {[}−0.022; 0.030{]} & 4\% & 0.185 & −0.040 \\
+Benevolence & 0.078 & 0.003 {[}−0.022; 0.029{]} & 4\% & 0.113 &
+−0.035 \\
+Universalism & 0.173 & 0.021 {[}−0.001; 0.042{]} & 12\% & 0.232 &
+−0.059 \\
+Self-direction & 0.169 & −0.012 {[}−0.038; 0.013{]} & -7\% & 0.155 &
+0.014 \\
+Stimulation & 0.039 & −0.026 {[}−0.062; 0.012{]} & --- & −0.048 &
+0.087 \\
+Hedonism & 0.187 & −0.047 {[}−0.094; −0.007{]} & -25\% & 0.071 &
+0.115 \\
+Achievement & −0.198 & −0.028 {[}−0.058; 0.003{]} & 14\% & −0.255 &
+0.057 \\
+Power & −0.516 & −0.021 {[}−0.051; 0.006{]} & 4\% & −0.534 & 0.019 \\
+Conservation & −0.004 & 0.031 {[}0.005; 0.056{]} & --- & 0.055 &
+−0.060 \\
+Openness to change & 0.132 & −0.028 {[}−0.055; −0.003{]} & -21\% & 0.060
+& 0.072 \\
+Self-transcendence & 0.125 & 0.012 {[}−0.006; 0.033{]} & 10\% & 0.172 &
+−0.047 \\
+Self-enhancement & −0.357 & −0.024 {[}−0.052; 0.000{]} & 7\% & −0.395 &
+0.038 \\
+\bottomrule()
+\end{longtable}
+
+\emph{Raw person-centred scores. Covariates of the composition part: age
+group, sex, education, household income decile (with a category for
+missing income), settlement type, macro-region, employment and marital
+status. Share not shown when the total change is below 0.05. Bootstrap,
+1 000 replications, ignoring the sample design.}
+
+\textbf{Table A4b. DiNardo--Fortin--Lemieux reweighting, 2013→January
+2022 (weighted)}
+
+\begin{longtable}[]{@{}llll@{}}
+\toprule()
+Indicator & Change 2013→22 & Composition (DFL) {[}95\% CI{]} & Share \\
+\midrule()
+\endhead
+Conformity & −0.124 & 0.029 {[}−0.023; 0.078{]} & -24\% \\
+Tradition & −0.034 & 0.032 {[}−0.024; 0.091{]} & --- \\
+Security & 0.145 & 0.036 {[}−0.003; 0.074{]} & 25\% \\
+Benevolence & 0.078 & 0.025 {[}−0.009; 0.063{]} & 32\% \\
+Universalism & 0.173 & 0.040 {[}0.010; 0.071{]} & 23\% \\
+Self-direction & 0.169 & −0.015 {[}−0.047; 0.019{]} & -9\% \\
+Stimulation & 0.039 & −0.052 {[}−0.115; 0.009{]} & --- \\
+Hedonism & 0.187 & −0.076 {[}−0.130; −0.017{]} & -40\% \\
+Achievement & −0.198 & −0.033 {[}−0.077; 0.007{]} & 17\% \\
+Power & −0.516 & −0.008 {[}−0.055; 0.040{]} & 1\% \\
+Conservation & −0.004 & 0.032 {[}−0.006; 0.067{]} & --- \\
+Openness to change & 0.132 & −0.047 {[}−0.082; −0.009{]} & -36\% \\
+Self-transcendence & 0.125 & 0.032 {[}0.007; 0.062{]} & 26\% \\
+Self-enhancement & −0.357 & −0.021 {[}−0.057; 0.014{]} & 6\% \\
+\bottomrule()
+\end{longtable}
+
+\emph{Logit of wave membership on the same covariates as Table A4,
+income decile included; 500 bootstrap replications.}
+
+\textbf{Table A5. Change 2013→2024 (weighted Cohen's d) under four
+delineations of territory, and the share of the all-territory change
+produced by Crimea and Donbas leaving the sample}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+Indicator
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+All regions
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Common 23
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Without Zaporizhzhia \& Kherson
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+West \& Centre
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Share due to Crimea/Donbas exit
+\end{minipage} \\
+\midrule()
+\endhead
+Conformity & −0.08 & −0.09 & −0.09 & −0.13 & -21\% \\
+Tradition & −0.01 & −0.02 & −0.01 & −0.09 & --- \\
+Security & 0.18 & 0.20 & 0.18 & 0.31 & -14\% \\
+Benevolence & 0.09 & 0.10 & 0.11 & 0.14 & -4\% \\
+Universalism & 0.29 & 0.29 & 0.29 & 0.35 & -2\% \\
+Self-direction & 0.15 & 0.16 & 0.17 & 0.19 & -0\% \\
+Stimulation & 0.00 & −0.01 & −0.02 & −0.04 & --- \\
+Hedonism & 0.17 & 0.18 & 0.16 & 0.15 & -7\% \\
+Achievement & −0.23 & −0.26 & −0.26 & −0.27 & -12\% \\
+Power & −0.57 & −0.56 & −0.55 & −0.59 & 1\% \\
+Conservation & 0.04 & 0.04 & 0.04 & 0.03 & --- \\
+Openness to change & 0.16 & 0.16 & 0.15 & 0.15 & 1\% \\
+Self-transcendence & 0.23 & 0.24 & 0.25 & 0.31 & -2\% \\
+Self-enhancement & −0.52 & −0.53 & −0.52 & −0.57 & -2\% \\
+\bottomrule()
+\end{longtable}
+
+\emph{Share not shown when the total change is below 0.05 SD; a share
+above 100\% means that the change on the common territory has the
+opposite sign.}
+
+\textbf{Table A6. Displaced versus non-displaced respondents, ESS Round
+11 (2024)}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+Indicator
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+n displaced
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mean, displaced (w)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mean, stayers (w)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+d (raw)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+β (SD), demographics + region of origin
+\end{minipage} \\
+\midrule()
+\endhead
+Conformity & 147 & 0.05 & −0.04 & 0.07 & 0.15 \\
+Tradition & 147 & −0.04 & −0.05 & −0.02 & 0.13 \\
+Security & 147 & 0.82 & 0.77 & −0.00 & 0.03 \\
+Benevolence & 147 & 0.44 & 0.48 & −0.06 & −0.01 \\
+Universalism & 147 & 0.61 & 0.55 & −0.04 & −0.00 \\
+Self-direction & 147 & 0.19 & 0.16 & 0.17 & 0.10 \\
+Stimulation & 147 & −0.49 & −0.67 & 0.18 & 0.13 \\
+Hedonism & 147 & −0.48 & −0.40 & −0.04 & −0.15 \\
+Achievement & 147 & −0.53 & −0.42 & −0.06 & −0.08 \\
+Power & 147 & −0.87 & −0.67 & −0.19* & −0.26** \\
+Conservation & 147 & 0.28 & 0.22 & 0.03 & 0.17* \\
+Openness to change & 147 & −0.26 & −0.30 & 0.17 & 0.04 \\
+Self-transcendence & 147 & 0.53 & 0.51 & −0.07 & −0.01 \\
+Self-enhancement & 147 & −0.70 & −0.54 & −0.17 & −0.23* \\
+\bottomrule()
+\end{longtable}
+
+\emph{OLS with HC3 standard errors; controls: age, age², sex, education,
+settlement type, employment, macro-region of origin. Weighted means use
+the official design weights. } p \textless{} 0.05, ** p \textless{}
+0.01, *** p \textless{} 0.001.*
+
+\textbf{Table A7. Change in values by macro-region (weighted Cohen's d)
+and joint tests of the wave × region interaction}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0909}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0909}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0909}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0909}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0909}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0909}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0909}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0909}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0909}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0909}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 20\tabcolsep) * \real{0.0909}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+Value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+W 13→22
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+C 13→22
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+S 13→22
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+E 13→22
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+W 22→24
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+C 22→24
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+S 22→24
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+E 22→24
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+p int. 13→22
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+p int. 22→24
+\end{minipage} \\
+\midrule()
+\endhead
+Conformity & −0.17* & −0.21** & −0.09 & 0.06 & 0.10 & 0.03 & −0.02 &
+0.02 & 0.209 & 0.616 \\
+Tradition & −0.15* & −0.16* & −0.03 & 0.43*** & 0.14* & 0.01 & −0.09 &
+−0.11 & 0.000 & 0.000 \\
+Security & 0.15* & 0.33*** & 0.17 & −0.11 & 0.07 & 0.04 & −0.04 & 0.03 &
+0.081 & 0.422 \\
+Benevolence & 0.10 & 0.07 & 0.26** & 0.04 & 0.03 & 0.06 & −0.18 & −0.06
+& 0.115 & 0.006 \\
+Universalism & 0.16* & 0.40*** & 0.34*** & 0.03 & 0.16** & −0.05 & −0.10
+& 0.12 & 0.167 & 0.009 \\
+Self-direction & 0.24*** & 0.31*** & 0.16 & −0.08 & −0.12* & −0.07 &
+−0.01 & 0.16* & 0.268 & 0.000 \\
+Stimulation & 0.17* & −0.03 & 0.01 & −0.06 & −0.17* & −0.05 & 0.06 &
+0.08 & 0.492 & 0.108 \\
+Hedonism & 0.22** & 0.10 & 0.37*** & 0.04 & −0.05 & 0.05 & 0.03 & −0.02
+& 0.344 & 0.674 \\
+Achievement & −0.11 & −0.25*** & −0.36*** & −0.15 & −0.13* & −0.02 &
+0.06 & −0.02 & 0.099 & 0.099 \\
+Power & −0.57*** & −0.49*** & −0.75*** & −0.27** & 0.01 & −0.02 & 0.20 &
+−0.17 & 0.106 & 0.000 \\
+\bottomrule()
+\end{longtable}
+
+\emph{W = West, C = Centre, S = South, E = East. Stars from HC1 standard
+errors; interaction p-values from oblast-clustered standard errors
+(chi-square reference; with an F reference on 22 degrees of freedom the
+same interactions are significant). Displaced respondents in 2024
+assigned to region of origin.}
+
+\textbf{Table A8. Sample composition, common territory}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+Characteristic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2013 (R6)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Jan 2022 (R10)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2024 (R11), official weights
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2024 (R11), raking weights
+\end{minipage} \\
+\midrule()
+\endhead
+n (common 23 regions) & 1722 & 1423 & 2661 & 2661 \\
+Age, unweighted & 48.7 & 49.7 & 51.5 & 51.5 \\
+Age, weighted & 44.7 & 46.9 & 49.1 & 47.1 \\
+Women, unweighted & 62\% & 58\% & 64\% & 64\% \\
+Women, weighted & 54\% & 54\% & 63\% & 54\% \\
+Higher education, unweighted & 27\% & 35\% & 31\% & 31\% \\
+Higher education, weighted & 27\% & 35\% & 31\% & 32\% \\
+Rural, unweighted & 37\% & 35\% & 40\% & 40\% \\
+Rural, weighted & 37\% & 36\% & 46\% & 40\% \\
+West, unweighted & 30\% & 29\% & 32\% & 32\% \\
+West, weighted & 29\% & 29\% & 31\% & 29\% \\
+East, unweighted & 17\% & 17\% & 17\% & 17\% \\
+East, weighted & 17\% & 16\% & 17\% & 16\% \\
+South, unweighted & 18\% & 17\% & 15\% & 15\% \\
+South, weighted & 19\% & 17\% & 18\% & 17\% \\
+Employed, unweighted & 39\% & 42\% & 44\% & 44\% \\
+Employed, weighted & 44\% & 44\% & 45\% & 49\% \\
+Income decile reported & 87\% & 82\% & 82\% & 82\% \\
+Kish effective n & 1334 & 1093 & 2028 & 2352 \\
+\bottomrule()
+\end{longtable}
+
+\emph{Weighted figures use ESS post-stratification weights (2013, 2022)
+and, for 2024, the official ESS design weights or the raking weights to
+the 2022 sex-by-age-by-macro-region structure.}
+
+\textbf{Table A9. Measurement invariance of the four higher-order
+dimensions across the three rounds (MGCFA, MLR, unweighted)}
+
+\begin{longtable}[]{@{}lllllll@{}}
+\toprule()
+Model & χ² & df & CFI & RMSEA & SRMR & ΔCFI \\
+\midrule()
+\endhead
+configural & 3940.7 & 549 & 0.853 & 0.064 & 0.069 & --- \\
+metric & 4078.1 & 583 & 0.850 & 0.063 & 0.070 & −0.003 \\
+scalar & 4504.0 & 617 & 0.834 & 0.064 & 0.072 & −0.015 \\
+partial scalar (robust) & --- & --- & 0.842 & 0.063 & 0.071 & −0.008 \\
+\bottomrule()
+\end{longtable}
+
+\emph{Scaled chi-square; robust CFI and RMSEA. The table comes from a
+rerun on the common territory; the first version of this article
+reported scaled fit measures from a run whose input could not be
+recovered, with the same verdicts. Partial scalar model frees the
+intercepts of `being successful' (ipsuces) and `strong government'
+(ipstrgv); its ΔCFI is relative to the metric model on robust CFI.
+Sampling weights do not enter these models; a refit with the official
+weights changes the fit measures in the third decimal, and lavaan then
+reports a non-positive-definite latent covariance matrix in the 2013
+group.}
+
+\textbf{Table A10. Standard errors of the standardised 2022→2024 shifts
+under three treatments of the sample design (official weights)}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+Indicator
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+d 2022→24
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+SE, weight-only
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+SE, HC1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+SE, design-based
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+p, weight-only
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+p, design-based
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Design effect 2022
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Design effect 2024
+\end{minipage} \\
+\midrule()
+\endhead
+Conformity & 0.04 & 0.038 & 0.039 & 0.040 & 0.285 & 0.312 & 1.45 &
+1.47 \\
+Tradition & 0.01 & 0.038 & 0.038 & 0.042 & 0.699 & 0.727 & 1.58 &
+1.64 \\
+Security & 0.03 & 0.038 & 0.038 & 0.040 & 0.387 & 0.408 & 1.52 & 1.25 \\
+Benevolence & −0.01 & 0.038 & 0.037 & 0.040 & 0.810 & 0.822 & 1.47 &
+1.49 \\
+Universalism & 0.03 & 0.038 & 0.038 & 0.041 & 0.366 & 0.402 & 1.61 &
+1.35 \\
+Self-direction & −0.04 & 0.038 & 0.037 & 0.039 & 0.324 & 0.343 & 1.55 &
+1.20 \\
+Stimulation & −0.04 & 0.038 & 0.038 & 0.043 & 0.238 & 0.291 & 1.83 &
+1.27 \\
+Hedonism & 0.00 & 0.038 & 0.037 & 0.042 & 0.932 & 0.938 & 1.53 & 1.65 \\
+Achievement & −0.04 & 0.038 & 0.038 & 0.038 & 0.280 & 0.272 & 1.25 &
+1.28 \\
+Power & 0.00 & 0.038 & 0.039 & 0.040 & 0.948 & 0.951 & 1.47 & 1.44 \\
+Conservation & 0.04 & 0.038 & 0.038 & 0.042 & 0.244 & 0.294 & 1.63 &
+1.57 \\
+Openness to change & −0.04 & 0.038 & 0.038 & 0.043 & 0.287 & 0.342 &
+1.73 & 1.46 \\
+Self-transcendence & 0.01 & 0.038 & 0.037 & 0.041 & 0.714 & 0.734 & 1.53
+& 1.49 \\
+Self-enhancement & −0.02 & 0.038 & 0.039 & 0.040 & 0.539 & 0.552 & 1.38
+& 1.41 \\
+\bottomrule()
+\end{longtable}
+
+\emph{Weight-only: weighted SD divided by the square root of Kish's
+effective n (used in Tables A1--A8). HC1: heteroskedasticity-robust WLS.
+Design-based: Taylor linearisation with 49 strata and 299 primary
+sampling units in Round 10 and 41 and 233 in Round 11, single-unit
+strata centred at the grand mean; computed by hand in Python and R (the
+survey package was not available). Design effect: design-based variance
+of the mean over the simple-random-sampling variance.}
+
+\textbf{Table A11. Standardised shifts ending in 2024 under the official
+ESS design weights (main specification) and under the raking weights
+(sensitivity), the 14 value indicators}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 16\tabcolsep) * \real{0.1111}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+Indicator
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+22→24 official
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+22→24 raking
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Diff.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Verdict changes
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+13→24 official
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+13→24 raking
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Diff.
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Verdict changes
+\end{minipage} \\
+\midrule()
+\endhead
+Conformity & 0.04 & −0.00 & 0.04 & no & −0.09** & −0.14*** & 0.05 &
+no \\
+Tradition & 0.01 & −0.03 & 0.05 & no & −0.02 & −0.07* & 0.05 & yes \\
+Security & 0.03 & 0.02 & 0.01 & no & 0.20*** & 0.19*** & 0.01 & no \\
+Benevolence & −0.01 & −0.08* & 0.07 & yes & 0.10** & 0.03 & 0.07 &
+yes \\
+Universalism & 0.03 & −0.02 & 0.06 & no & 0.29*** & 0.24*** & 0.06 &
+no \\
+Self-direction & −0.04 & −0.01 & −0.02 & no & 0.16*** & 0.18*** & −0.02
+& no \\
+Stimulation & −0.04 & 0.01 & −0.05 & no & −0.01 & 0.04 & −0.05 & no \\
+Hedonism & 0.00 & 0.06 & −0.06 & no & 0.18*** & 0.24*** & −0.06 & no \\
+Achievement & −0.04 & 0.00 & −0.04 & no & −0.26*** & −0.22*** & −0.04 &
+no \\
+Power & 0.00 & 0.04 & −0.04 & no & −0.56*** & −0.52*** & −0.04 & no \\
+Conservation & 0.04 & −0.01 & 0.06 & no & 0.04 & −0.02 & 0.06 & no \\
+Openness to change & −0.04 & 0.03 & −0.07 & no & 0.16*** & 0.23*** &
+−0.07 & no \\
+Self-transcendence & 0.01 & −0.07 & 0.08 & no & 0.24*** & 0.16*** & 0.08
+& no \\
+Self-enhancement & −0.02 & 0.03 & −0.05 & no & −0.53*** & −0.47*** &
+−0.06 & no \\
+\bottomrule()
+\end{longtable}
+
+\emph{Cohen's d; } p \textless{} 0.05, ** p \textless{} 0.01, *** p
+\textless{} 0.001 (weight-only standard errors). `Verdict changes':
+significance at the 5\% level differs between the two schemes.*
+
+\textbf{Table A12. The asymmetry of weights: shifts with
+post-stratification weights in Rounds 6 and 10 (main specification) and
+with design weights instead}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 10\tabcolsep) * \real{0.1667}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+Indicator
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+13→22 main
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+13→22 design weights in all rounds
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+22→24 main
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+22→24 design weight in Round 10
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+13→24 design weights in all rounds
+\end{minipage} \\
+\midrule()
+\endhead
+Conformity & −0.13** & −0.15*** & 0.04 & 0.03 & −0.12*** \\
+Tradition & −0.03 & −0.04 & 0.01 & −0.01 & −0.05 \\
+Security & 0.17*** & 0.16*** & 0.03 & 0.02 & 0.17*** \\
+Benevolence & 0.11** & 0.10* & −0.01 & −0.02 & 0.07* \\
+Universalism & 0.26*** & 0.25*** & 0.03 & 0.02 & 0.26*** \\
+Self-direction & 0.20*** & 0.23*** & −0.04 & −0.04 & 0.18*** \\
+Stimulation & 0.03 & 0.04 & −0.04 & −0.02 & 0.01 \\
+Hedonism & 0.18*** & 0.19*** & 0.00 & 0.02 & 0.21*** \\
+Achievement & −0.21*** & −0.21*** & −0.04 & −0.03 & −0.24*** \\
+Power & −0.56*** & −0.55*** & 0.00 & 0.02 & −0.53*** \\
+Conservation & −0.01 & −0.02 & 0.04 & 0.02 & −0.00 \\
+Openness to change & 0.20*** & 0.22*** & −0.04 & −0.02 & 0.20*** \\
+Self-transcendence & 0.23*** & 0.21*** & 0.01 & −0.01 & 0.20*** \\
+Self-enhancement & −0.49*** & −0.48*** & −0.02 & −0.00 & −0.50*** \\
+\bottomrule()
+\end{longtable}
+
+\emph{Main specification: post-stratification weights in Rounds 6 and
+10, official design weights in Round 11. Cohen's d; stars as in Table
+A11.}
+
+\begin{figure}
+\centering
+\includegraphics{figures/fig_displacement_en.png}
+\caption{Figure A1}
+\end{figure}
+
+\emph{Figure A1. Difference between displaced and non-displaced
+respondents in 2024, in standard deviations of each indicator (OLS with
+controls for demographics and macro-region of origin; HC3 standard
+errors; filled large markers p \textless{} 0.05).}
+
+\hypertarget{appendix-b-what-the-20132022-shift-is-made-of}{%
+\subsection{Appendix B: What the 2013--2022 Shift Is Made
+Of}\label{appendix-b-what-the-20132022-shift-is-made-of}}
+
+This appendix decomposes the change between 2013 and January 2022 on the
+two conventional value axes of Figure A3 by reweighting. The 2013 sample
+on the common territory is reweighted to the 2022 distribution of four
+blocks of characteristics, entered cumulatively through a logit of round
+membership: (A) demography and place: age group, sex, education,
+settlement type and macro-region, with an age-by-sex interaction; (B)
+occupation and work: ISCO major group of the current or last job, paid
+work, self-employment, supervisory position and household size; (C)
+language spoken at home, denomination and religiosity; (D) vote in the
+last national election (parties oriented to Russia, other parties, did
+not vote). The contribution of a block is the change in the reweighted
+2013 mean when the block is added. Territory is the difference between
+the 2013 mean on all territory surveyed and on the 23 common oblasts.
+Missing codes are kept as categories, so that no respondent is dropped
+(n = 1641 in 2013 and 1386 in 2022 on the common territory). Intervals
+are percentile intervals from 300 bootstrap replications that resample
+respondents within rounds and ignore the sample design. Point estimates
+were replicated in R.
+
+On the axis of self-transcendence minus self-enhancement the observed
+change is +0.47 scale points. Territory contributes −0.01; demography
+and place +0.01 (−0.02 to +0.04); occupation and work +0.02 (+0.00 to
++0.04); language and religion +0.02 (−0.05 to +0.10); vote −0.03 (−0.10
+to +0.02). Change within groups alike on blocks A and B is +0.45 (93 per
+cent of the change on the common territory), and within groups alike on
+all four blocks +0.46 (95 per cent). On the axis of openness minus
+conservation the change on the common territory is +0.14, and the change
+within groups alike on all four blocks is +0.21: the 2022 distribution
+of age, language and denomination pulled towards conservation, so that
+the within-group movement towards openness is larger than the observed
+one. For power the within-group change is −0.53 of −0.51, and for
+universalism +0.16 of +0.17 (Table A13, Figure A2).
+
+The decomposition has limits. The blocks enter in a fixed order and the
+sequential contributions depend on it; averaged over all 24 orders
+(Shapley values, 100 bootstrap replications), the blocks contribute
++0.01 (−0.03 to +0.05), +0.03 (+0.00 to +0.06), +0.02 (−0.04 to +0.09)
+and −0.04 (−0.08 to −0.00) on the self-transcendence axis, and 95 per
+cent of the change remains within groups. Language, denomination,
+religiosity and vote changed in the same years as values, and often in
+the same people; their contributions describe co-movement and are not
+estimates of causes, which is why the main text reports the result after
+blocks A and B. And the reweighting adjusts for observed characteristics
+only. For cohorts born between 1930 and 1994, who were adults in both
+rounds, the change on the self-transcendence axis is +0.61, larger than
+the aggregate change; the difference (−0.13) reflects the entry of
+younger cohorts, who rank self-enhancement higher than their elders, and
+is consistent with the cohort decomposition of Firebaugh (1989) in
+Appendix Table A4.
+
+Emigration between 2013 and 2022 is not observed in the ESS. Two kinds
+of scenario bound it. If 15 per cent of the 2013 population on the
+common territory had left and all leavers were under 45, the mean on the
+self-transcendence axis among those remaining would have changed by
++0.04; if all were women under 45, by +0.02. If 15 per cent had left and
+every one of them came from the self-enhancement end of the
+distribution, the mean would have risen by +0.26; reproducing the whole
+observed shift in that way would require the departure of 30 per cent of
+the population, selected perfectly on values. For 2022→2024 the same
+decomposition gives an observed change on the common territory of +0.03
+on the self-transcendence axis, of which +0.07 is demographic
+composition under the official weights and −0.04 is change within groups
+alike on blocks A and B; excluding the 147 displaced respondents of 2024
+changes the mean by +0.010.
+
+\textbf{Table A13. What the 2013→January 2022 change is made of:
+reweighting decomposition (scale points; 95\% bootstrap intervals)}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}
+  >{\raggedright\arraybackslash}p{(\columnwidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\toprule()
+\begin{minipage}[b]{\linewidth}\raggedright
+Component
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Self-transcendence − self-enhancement
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Openness − conservation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Power
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Universalism
+\end{minipage} \\
+\midrule()
+\endhead
+Observed change, all territory surveyed & 0.47 {[}0.39; 0.57{]} & 0.14
+{[}0.04; 0.25{]} & −0.52 {[}−0.60; −0.45{]} & 0.17 {[}0.12; 0.23{]} \\
+Loss of Crimea and Donbas from the sample & −0.01 {[}−0.04; 0.01{]} &
+−0.00 {[}−0.04; 0.03{]} & −0.01 {[}−0.03; 0.01{]} & −0.00 {[}−0.02;
+0.01{]} \\
+Change on the common territory & 0.48 {[}0.39; 0.59{]} & 0.14 {[}0.04;
+0.26{]} & −0.51 {[}−0.60; −0.45{]} & 0.17 {[}0.12; 0.24{]} \\
+A: demography and place & 0.01 {[}−0.02; 0.04{]} & −0.03 {[}−0.07;
+0.03{]} & −0.01 {[}−0.03; 0.01{]} & 0.01 {[}−0.01; 0.03{]} \\
+B: occupation and work & 0.02 {[}0.00; 0.04{]} & −0.01 {[}−0.04; 0.01{]}
+& −0.01 {[}−0.02; 0.00{]} & 0.01 {[}−0.00; 0.03{]} \\
+C: language and religion & 0.02 {[}−0.05; 0.10{]} & −0.07 {[}−0.15;
+−0.00{]} & 0.01 {[}−0.05; 0.07{]} & 0.02 {[}−0.03; 0.06{]} \\
+D: vote in the last national election & −0.03 {[}−0.10; 0.02{]} & 0.03
+{[}−0.04; 0.10{]} & 0.02 {[}−0.01; 0.07{]} & −0.02 {[}−0.06; 0.01{]} \\
+Change within groups alike on A and B & 0.45 {[}0.37; 0.55{]} & 0.18
+{[}0.09; 0.28{]} & −0.49 {[}−0.57; −0.43{]} & 0.15 {[}0.10; 0.21{]} \\
+Change within groups alike on A--D & 0.46 {[}0.33; 0.60{]} & 0.21
+{[}0.09; 0.34{]} & −0.53 {[}−0.63; −0.43{]} & 0.16 {[}0.09; 0.25{]} \\
+Within cohorts born 1930--1994 & 0.61 {[}0.52; 0.71{]} & −0.10 {[}−0.21;
+0.01{]} & −0.60 {[}−0.70; −0.52{]} & 0.22 {[}0.16; 0.28{]} \\
+Cohort replacement (remainder) & −0.13 {[}−0.18; −0.08{]} & 0.24
+{[}0.18; 0.31{]} & 0.08 {[}0.04; 0.13{]} & −0.04 {[}−0.07; −0.01{]} \\
+Shapley value, block A & 0.01 {[}−0.03; 0.05{]} & −0.03 {[}−0.08;
+0.01{]} & −0.01 {[}−0.03; 0.01{]} & 0.01 {[}−0.01; 0.03{]} \\
+Shapley value, block B & 0.03 {[}0.00; 0.06{]} & −0.03 {[}−0.06;
+−0.01{]} & −0.01 {[}−0.03; 0.00{]} & 0.02 {[}0.00; 0.05{]} \\
+Shapley value, block C & 0.02 {[}−0.04; 0.09{]} & −0.06 {[}−0.12;
+−0.00{]} & 0.02 {[}−0.05; 0.07{]} & 0.01 {[}−0.03; 0.05{]} \\
+Shapley value, block D & −0.04 {[}−0.08; −0.00{]} & 0.04 {[}0.00;
+0.08{]} & 0.02 {[}−0.00; 0.04{]} & −0.02 {[}−0.04; −0.00{]} \\
+Within groups alike on A--D (Shapley version) & 0.46 {[}0.32; 0.58{]} &
+0.21 {[}0.12; 0.33{]} & −0.53 {[}−0.65; −0.41{]} & 0.16 {[}0.08;
+0.24{]} \\
+\bottomrule()
+\end{longtable}
+
+\emph{Rows 4--9: blocks enter cumulatively in the order A to D, and the
+contributions depend on that order; the Shapley rows average each
+block's contribution over all 24 orders. Blocks C and D changed together
+with values and are not causes. Household income is not among the
+covariates. 300 bootstrap replications (100 for the Shapley rows),
+sample design ignored. The official 2024 weights are not involved (the
+comparison ends in January 2022).}
+
+\begin{figure}
+\centering
+\includegraphics{figures/fig_sources_of_change_en.png}
+\caption{Figure A2}
+\end{figure}
+
+\emph{Figure A2. Reweighting decomposition of the change on the two
+value axes, 2013→January 2022 (a, c) and January 2022→2024 (b, d). Dark
+bar: observed change between the earlier sample on all territory
+surveyed and the later sample. Grey: contributions of who is in the
+sample (territory leaving the sample, which for 2022→2024 means the
+government-controlled parts of Donetsk and Luhansk oblasts surveyed in
+January 2022; demography and place; occupation and work; exclusion of
+the internally displaced). Beige: language, religion and vote, which
+changed together with values and are not causes. Red: change within
+groups alike on all four blocks. Horizontal lines are 95 per cent
+percentile intervals from 300 bootstrap replications (sample design
+ignored).}
+
+\hypertarget{appendix-c-ukraines-path-on-the-two-conventional-value-axes}{%
+\subsection{Appendix C: Ukraine's Path on the Two Conventional Value
+Axes}\label{appendix-c-ukraines-path-on-the-two-conventional-value-axes}}
+
+Figure 5 uses dimensions that the correspondence analysis finds in the
+data. Figure A3 places the same seven Ukrainian rounds on the two axes
+that Schwartz's theory defines in advance, openness to change minus
+conservation and self-transcendence minus self-enhancement, each built
+from the 21 portrait items centred on the respondent's own mean. Between
+2005 and 2013 Ukraine moved down the vertical axis, towards
+self-enhancement, by 0.35 scale points (95 per cent interval −0.44 to
+−0.26), and to the right, towards openness, by 0.29 (+0.19 to +0.39).
+Each of the four steps between consecutive rounds points the same way on
+the vertical axis. Between 2013 and January 2022 the direction on the
+vertical axis reversed. Ukraine moved up by 0.49 scale points (+0.39 to
++0.58), about half a point on an axis on which the Round 11 countries
+span less than two, and a little further towards openness (+0.14; +0.03
+to +0.24). Between 2022 and 2024 the position barely changed (+0.03 on
+the vertical axis and −0.05 on the horizontal; both intervals include
+zero). Among the 29 other countries of Round 11, Ukraine in 2024 stands
+in the lower left of the map: 10 countries lie below it on the vertical
+axis and 19 above it, and only 4 lie further towards conservation. Its
+2013 position would have had 1 of those countries below it.
+
+The two maps agree on the timing: Ukraine's path changes direction at
+the 2013 measurement and the position does not change between 2022 and
+2024. They differ in how the change looks, because the first dimension
+of Figure 3 combines the two theoretical axes; it correlates 0.92 with
+one and 0.82 with the other. The decomposition in Appendix B is carried
+out on the conventional axes.
+
+\begin{figure}
+\centering
+\includegraphics{figures/fig_ukraine_value_map.png}
+\caption{Figure A3}
+\end{figure}
+
+\emph{Figure A3. Ukraine on the two axes of the Schwartz value circle,
+2005--2024, and the other 29 countries of ESS Round 11 (grey, 2023--24;
+two-letter country codes). Horizontal axis: openness to change minus
+conservation. Vertical axis: self-transcendence minus self-enhancement.
+Both are built from the 21 portrait items centred on the respondent's
+own mean (at least 16 valid items; hedonism assigned to openness) and
+are country-round means weighted with the ESS post-stratification
+weights, except the Ukrainian point for 2024, which uses the Round 11
+design weight (see Data). Hollow points (2005, 2006, 2009, 2011) come
+from the integrated ESS files and cover the whole territory surveyed in
+those rounds; filled points (2013, 2022, 2024) are this article's
+estimates on the 23 oblasts surveyed in all three later rounds (n = 1
+668, 1 394, 2 596). The 2013 estimate for the whole territory differs
+from the plotted one by 0.002 on the horizontal and 0.011 on the
+vertical axis. Bars are 95 per cent intervals (design-based standard
+errors for 2022 and 2024; weight-only for 2013, for which design
+identifiers are not on file).}
+
+\end{document}
