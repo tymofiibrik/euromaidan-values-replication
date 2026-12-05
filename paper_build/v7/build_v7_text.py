@@ -305,6 +305,38 @@ s = s[:_a] + '\n'.join(_paras) + s[_b:]
 
 rep("towards security and conservation (security, conformity and tradition)", "towards conservation (security, conformity and tradition), above all security")
 
+# ---------- fifth message of 5 December
+rep(" Emigration is not measured. |", " |")
+rep("the exit of Crimea and Donbas from the sample", "the removal of Crimea and Donbas from the sample")
+rep("| Hypothesis | Result | Evidence |\n|---|---|---|", "| Hypothesis | What it states | Result | Evidence |\n|---|---|---|---|")
+for h, t in [("H1", "Values move in adulthood only slowly, through adaptation and identification with a group"),
+             ("H2", "The change reflects who was surveyed: the composition of the sample, migration and the loss of territory"),
+             ("H3", "The change of 2013–2022 departs from Ukraine's trend before 2013 and is larger than in other European countries"),
+             ("H4", "Ukraine moved towards the protesters and the European Union on the value map")]:
+    rep(f"\n| {h} | ", f"\n| {h} | {t} | ")
+rep("After the invasion I find no further change in values by the summer of 2024, although change may still occur later.",
+    "After the invasion I find no further change in values by the summer of 2024: Ukraine's move between January 2022 and 2024 was smaller than 82 per cent of the moves of other European countries over intervals of similar length. One reading of this stability is a ceiling effect: after so large a move in the years after Euromaidan, the values of Ukrainians had little room left to move in the same direction, although change may still occur later.")
+rep("[AUTHOR: confirm or replace] No specific funding was obtained for this work.",
+    "No specific funding was obtained for this work. Ukraine's participation in the European Social Survey, which collected the data analysed here, was funded with support from the United Kingdom and Norway [AUTHOR: name the funding bodies and grant numbers].")
+rep("[AUTHOR: confirm] The author reports there are no competing interests to declare.", "The author reports there are no competing interests to declare.")
+rep("[AUTHOR: confirm or edit] The author used a generative AI assistant (Claude, Anthropic) to help write and check the analysis code, to draft and edit parts of the text and figures, and to check references.",
+    "The author used a generative AI assistant (Claude, Anthropic) to help write and check the analysis code and the LaTeX code, to edit parts of the text and figures, and to check references.")
+rep("are openly available from the ESS Data Portal at https://ess.sikt.no [AUTHOR: add the dataset editions and DOIs]. The code that reproduces all results is available from the author on request [AUTHOR: or give the repository link].",
+    "are openly available from the ESS Data Portal at https://ess.sikt.no [AUTHOR: add the dataset editions and DOIs]. The latest edition of the Round 10 related study for Ukraine (edition 4.0) and the methodology reports of the Ukrainian national team for Rounds 10 and 11 are available at https://github.com/KSE-Sociological-Center/ESS10_Ukraine. The code that reproduces all results, together with country-level aggregates, is available at https://github.com/tymofiibrik/euromaidan-values-replication.")
+for start in ["Emigration between 2013 and 2022 is not observed in the ESS.", "The decomposition has limits. The blocks enter in a fixed order"]:
+    i = s.index(start); j = s.index("\n\n", i) + 2
+    s = s[:i] + s[j:]
+
+# distances of Figure 7 and Table 4 are measured on the theoretical axes (Figure A3), not on the CA map of Figure 6
+rep("with the moves of the other countries of the ESS on the same value map (Figure 6), measured as",
+    "with the moves of the other countries of the ESS on the two theoretical axes of Schwartz's value circle (Appendix C, Figure A3), measured as")
+rep("*Figure 7. Distance moved on the value map of Figure 6, compared in two ways.",
+    "*Figure 7. Distance moved on the two theoretical axes of the value circle (Appendix Figure A3), compared in two ways.")
+rep("on the value map of the previous section, I compare Ukraine", "on the same two theoretical axes (Appendix Figure A3), I compare Ukraine")
+rep("because the first dimension of Figure 3 combines the two theoretical axes", "because the first dimension of Figure 6 combines the two theoretical axes")
+rep("The decomposition in Appendix B is carried out on the conventional axes.",
+    "The comparisons with other countries in Figure 7 and Table 4 and the decomposition in Appendix B are carried out on these conventional axes.")
+
 # ---------- title page with word count
 main = s[s.index('## Introduction'):s.index('## Funding')]
 refs = s[s.index('## References'):s.index('## Appendix A')]
