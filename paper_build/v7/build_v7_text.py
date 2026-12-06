@@ -371,6 +371,10 @@ rep("*Figure 7. Distance moved on the two theoretical axes of the value circle (
     "*Figure 7. Distance moved on the two axes of the value circle (openness to change minus conservation; self-transcendence minus self-enhancement), compared in two ways.")
 rep("on the same two theoretical axes (Appendix Figure A3), I compare Ukraine", "on the same two axes as in Figure 7, I compare Ukraine")
 
+# value map in black and white (make_fig6_v7.py)
+rep("*Figure 6. Ukraine on the value map of Europe, 2005–2024. Grey points are the other 29 countries of Round 11 (2023–24; two-letter country codes). Ukraine: hollow points for 2005, 2006, 2009 and 2011, filled points for 2013, 2022 and 2024",
+    "*Figure 6. Ukraine on the value map of Europe, 2005–2024. Grey crosses are the other 29 countries of Round 11 (2023–24; two-letter country codes). Ukraine: hollow circles for 2005, 2006, 2009 and 2011, filled circles for 2013, 2022 and 2024; arrows are dashed before 2013 and solid after")
+
 # ---------- title page with word count
 main = s[s.index('## Introduction'):s.index('## Funding')]
 refs = s[s.index('## References'):s.index('## Appendix A')]
@@ -381,7 +385,6 @@ def words(t):
 wm, wr = words(main), words(refs)
 rep("*Tymofii Brik, Kyiv School of Economics*",
     "Tymofii Brik, Kyiv School of Economics, Kyiv, Ukraine\n\n"
-    "ORCID: [AUTHOR: add]\n\n"
     "Corresponding author: Tymofii Brik, tbrik@kse.org.ua\n\n"
     f"Word count: {wm + wr:,} words (main text and notes {wm:,}; references {wr:,}), excluding the abstract, tables, figure captions and appendices.\n\n"
     "Submitted to the special issue on Euromaidan.")

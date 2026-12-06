@@ -357,19 +357,19 @@ print(as.data.frame(move_right), digits = 3, row.names = FALSE)
 figure_1 <- ggplot() +
   geom_hline(yintercept = 0, colour = "grey85") +
   geom_vline(xintercept = 0, colour = "grey85") +
-  geom_point(data = other_countries, aes(dimension_1, dimension_2), colour = "grey60") +
+  geom_point(data = other_countries, aes(dimension_1, dimension_2), shape = 4, colour = "grey45") +   # crosses: print in black and white
   geom_text(data = other_countries, aes(dimension_1, dimension_2, label = country),
             colour = "grey40", size = 2.6, vjust = -0.9) +
-  geom_path(data = ukraine_path, aes(dimension_1, dimension_2), colour = "firebrick",
+  geom_path(data = ukraine_path, aes(dimension_1, dimension_2), colour = "black",
             arrow = arrow(length = unit(0.18, "cm"), type = "closed")) +
   geom_point(data = ukraine_path, aes(dimension_1, dimension_2, shape = period),
-             colour = "firebrick", fill = "firebrick", size = 2.6) +
+             colour = "black", fill = "black", size = 2.6) +
   geom_text(data = ukraine_path, aes(dimension_1, dimension_2, label = year),
-            colour = "firebrick", size = 3, hjust = 1.25) +
+            colour = "black", size = 3, hjust = 1.25) +
   scale_shape_manual(values = c("Ukraine 2005-2011" = 1, "Ukraine 2013, 2022, 2024" = 21), name = NULL) +
   coord_equal(xlim = c(-0.10, 0.10), ylim = c(-0.07, 0.07)) +
   labs(title = "Figure 1. Ukraine on the value map of Europe, 2005-2024",
-       subtitle = "Grey: the other countries of ESS Round 11 (2023-24)",
+       subtitle = "Crosses: the other countries of ESS Round 11 (2023-24); circles: Ukraine",
        x = "Conservation  <-  ->  Openness to change",
        y = "Care for others  <-  ->  Self-enhancement") +
   theme_minimal() +
@@ -386,7 +386,7 @@ write_csv(value_map, "results/figure_1_value_map_coordinates.csv")
 #
 #    Test of a change between two rounds, used in all tables:
 #    difference of two weighted means; its standard error uses the weighted
-#    variance and Kish's effective sample size of each round.
+#    variance of each round (see variance and effective_n below).
 # ------------------------------------------------------------------------------
 
 table_1 <- scores %>%
