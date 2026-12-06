@@ -29,5 +29,11 @@ rep("in any indicator (Figure 5)", "in any indicator (Figure 9)")
 # Appendix B
 rep("occupation and work +0.02 (+0.00 to +0.04); language and religion +0.02 (−0.05 to +0.10)", "occupation and work +0.02 (+0.00 to +0.05); language and religion +0.02 (−0.06 to +0.09)")
 rep("and within groups alike on all four blocks +0.46 (95 per cent)", "and within groups alike on all four blocks +0.46 (96 per cent)")
+# author's decisions of 6 December: one-sentence ethics statement; funder of the 2022 study as in the Data section; no DOI placeholder
+rep("This study is a secondary analysis of anonymised survey data. The data were collected by the survey organisations, which obtained respondents' informed consent; the author had no access to information that could identify respondents. Under [AUTHOR: name the rule or body, e.g. the KSE research ethics policy], secondary analysis of anonymised survey data does not require ethics approval. [AUTHOR: confirm this statement.]",
+    "This study is a secondary analysis of anonymised, publicly available data of the European Social Survey.")
+rep("was funded by [AUTHOR: name the funder of the 2022 related study]", "was funded by the International Renaissance Foundation and the Embassy of Sweden in Ukraine")
+rep(" [AUTHOR: add the dataset editions and DOIs]", "")
+assert '[AUTHOR' not in s
 open('paper/paper_values_euromaidan_en_v7.md', 'w', encoding='utf-8').write(s)
 print('16-rule text written')
