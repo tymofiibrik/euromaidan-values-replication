@@ -1,15 +1,15 @@
 """Figures 10 (cohorts) and 11 (macro-regions) for v7, redrawn in greyscale, with the values of each higher-order group named.
-Inputs: the v5 result tables (working_v5/R_one_file/results/figure_5_cohort_means.csv, figure_6_regions.csv).
+Inputs: working_v7/R_one_file/results/figure_3_cohort_means.csv and figure_4_regions.csv (at least 16 valid answers).
 Run from working_v7/: ../.venv_fig/bin/python code/make_fig_cohorts_regions_v7.py"""
 import numpy as np, pandas as pd, matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8.5})
-RES = "../working_v5/R_one_file/results/"
+RES = "R_one_file/results/"
 GROUPS = {"Self-enhancement": "power, achievement", "Self-transcendence": "universalism, benevolence",
           "Openness to change": "self-direction, stimulation, hedonism", "Conservation": "security, conformity, tradition"}
 # ---- cohorts
-c = pd.read_csv(RES + "figure_5_cohort_means.csv")
+c = pd.read_csv(RES + "figure_3_cohort_means.csv")
 coh = ["before 1950", "1950-64", "1965-79", "1980-94", "1995 and later"]
 lab = ["before\n1950", "1950–64", "1965–79", "1980–94", "1995\nand later"]
 ST = {2013: dict(color="#9a9a9a", ls="-", marker="o", mfc="white", label="July–August 2013"),
@@ -33,7 +33,7 @@ h, l = axs[0, 0].get_legend_handles_labels()
 fig.legend(h, l, loc="lower center", ncol=3, frameon=False)
 fig.tight_layout(rect=(0, 0.05, 1, 1)); fig.savefig("paper/figures/fig_cohorts_en.png", dpi=600); plt.close(fig)
 # ---- regions
-r = pd.read_csv(RES + "figure_6_regions.csv"); r = r[r.kind == "group"]
+r = pd.read_csv(RES + "figure_4_regions.csv"); r = r[r.kind == "group"]
 REG = [("West", "o", "black"), ("Centre", "s", "white"), ("South", "^", "black"), ("East", "D", "white")]
 fig, ax = plt.subplots(figsize=(8.5, 5.2))
 order = list(GROUPS)

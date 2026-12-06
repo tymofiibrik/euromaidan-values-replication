@@ -44,7 +44,7 @@ h = wscheme.apply(pd.read_csv('data/values_harmonized_2013_2022_2024.csv', low_m
 ITEMS = {'v_security': ['impsafe','ipstrgv'], 'v_conformity': ['ipfrule','ipbhprp'], 'v_tradition': ['ipmodst','imptrad'], 'v_benevolence': ['iphlppl','iplylfr'],
          'v_universalism': ['ipeqopt','ipudrst','impenv'], 'v_selfdirection': ['ipcrtiv','impfree'], 'v_stimulation': ['impdiff','ipadvnt'], 'v_hedonism': ['ipgdtim','impfun'],
          'v_achievement': ['ipshabt','ipsuces'], 'v_power': ['imprich','iprspot']}
-ok = h.n_val_items >= 17
+ok = h.n_val_items >= 16
 for v, it in ITEMS.items(): h['raw_' + v[2:]] = (7 - h[it]).mean(axis=1).where(ok)
 # (b) joint Wald tests
 J9 = [v for v in V10 if v != 'v_stimulation']

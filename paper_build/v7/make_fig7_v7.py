@@ -31,6 +31,6 @@ for k, (r0, r1, lab) in enumerate(P):
         ax.yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(integer=True))
         ax.spines[["top", "right"]].set_visible(False)
         if k == 0: ax.set_ylabel("Number of country intervals")
-        if row == 1: ax.set_xlabel("Distance moved on the value map")
+        if row == 1: ax.set_xlabel("Distance moved on the two value axes")
 fig.tight_layout(); fig.savefig("paper/figures/fig_moves_compared_en.png", dpi=600); plt.close(fig)
 print("saved")

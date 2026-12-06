@@ -27,3 +27,7 @@ Code for Tymofii Brik, "Euromaidan and value change in Ukraine" (manuscript subm
 Python: pandas, numpy, matplotlib, pyreadstat, statsmodels. R: tidyverse, survey.
 
 Parts of the code were written with the help of a generative AI assistant (Claude, Anthropic); the author checked all analyses.
+
+## Update of 6 December 2026: at least 16 valid answers everywhere
+
+All results now use one rule: a respondent is scored if at least 16 of the 21 portrait items are answered (before, the three-round tables used 17). `analysis/main/rescore16.py` recomputes the person-centred scores under this rule and `analysis/main/run16.sh` reruns the analysis; `paper_build/v7/build_v7_all.sh` rebuilds the text, tables and LaTeX (`regen_tables_16.py` rebuilds every table from the outputs and checks that the earlier outputs reproduce the earlier tables). Group ratings are missing when one of the values of the group is missing. No respondent-level data are in this repository.

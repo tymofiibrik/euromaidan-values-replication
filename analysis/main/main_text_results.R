@@ -40,7 +40,7 @@ ratings <- function(df, minvalid) {
   ok <- rowSums(!is.na(R)) >= minvalid
   o <- as.data.frame(sapply(ITEMS, function(its) { m <- rowMeans(R[, its, drop = FALSE], na.rm = TRUE); m[is.nan(m) | !ok] <- NA; m }))
   names(o) <- paste0("r_", V)
-  for (g in G) { m <- rowMeans(o[, paste0("r_", GROUPS[[g]]), drop = FALSE], na.rm = TRUE); m[is.nan(m)] <- NA; o[[paste0("r_", g)]] <- m }
+  for (g in G) { m <- rowMeans(o[, paste0("r_", GROUPS[[g]]), drop = FALSE]); o[[paste0("r_", g)]] <- m }   # missing if a value of the group is missing
   o
 }
 wstat <- function(y, w) {                                # weighted mean, weighted variance, Kish's effective n
@@ -66,9 +66,9 @@ compare <- function(mine, file, keys, cols) {            # largest absolute diff
 # ---------------------------------------------------------------- data
 H <- read.csv("data/values_harmonized_2013_2022_2024.csv", encoding = "UTF-8", stringsAsFactors = FALSE, na.strings = c("", "NA"))
 H$common23 <- as.logical(H$common23)
-H <- cbind(H, ratings(H, 17))
+H <- cbind(H, ratings(H, 16))
 x_ <- sapply(H[, ALLIT], function(z) suppressWarnings(as.numeric(z))); x_[is.na(x_) | x_ < 1 | x_ > 6] <- NA
-H$mrat17 <- ifelse(rowSums(!is.na(x_)) >= 17, H$mrat, NA)   # mean rating of all 21 portraits, for the respondents of Table 2 (at least 17 valid items)
+H$mrat17 <- ifelse(rowSums(!is.na(x_)) >= 17, H$mrat, NA)   # mean rating of all 21 portraits, for the respondents of Table 2 (at least 16 valid items)
 H$w_any <- H$w_official                                  # the weight released with each round (Appendix D)
 for (i in IND) stopifnot(all(is.na(H[[COL$rating[[i]]]]) == is.na(H[[COL$priority[[i]]]])))
 

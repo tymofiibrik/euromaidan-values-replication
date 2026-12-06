@@ -43,7 +43,7 @@ def ratings(df, minvalid):
     x = df[ALLIT].apply(pd.to_numeric, errors='coerce'); x = x.where((x >= 1) & (x <= 6)); R = 7 - x
     ok = R.notna().sum(axis=1) >= minvalid
     o = pd.DataFrame({'r_' + v: R[its].mean(axis=1).where(ok) for v, its in ITEMS.items()}, index=df.index)
-    for g, vs in GROUPS.items(): o['r_' + g] = o[['r_' + v for v in vs]].mean(axis=1)
+    for g, vs in GROUPS.items(): o['r_' + g] = o[['r_' + v for v in vs]].mean(axis=1, skipna=False)   # missing if a value of the group is missing (as the centred scores)
     return o
 
 def wstat(y, w):
@@ -59,11 +59,11 @@ def change(yA, wA, yB, wB):
     return dict(mean_a=mA, mean_b=mB, diff=d, pct=100 * d / mA, se=se, lo=d - 1.96 * se, hi=d + 1.96 * se, p=2 * stats.norm.sf(abs(d / se)), n_a=cA, n_b=cB)
 
 H = pd.read_csv('data/values_harmonized_2013_2022_2024.csv', low_memory=False)
-H = pd.concat([H, ratings(H, 17)], axis=1)
+H = pd.concat([H, ratings(H, 16)], axis=1)
 for i in IND:                                              # same respondents as the centred scores of the appendix
     assert (H['r_' + i].notna() == H[CENTRED[i]].notna()).all(), i
 _x = H[ALLIT].apply(pd.to_numeric, errors='coerce'); _x = _x.where((_x >= 1) & (_x <= 6))
-H['mrat17'] = H['mrat'].where(_x.notna().sum(axis=1) >= 17)   # mean rating of all 21 portraits, for the respondents of Table 2 (at least 17 valid items)
+H['mrat17'] = H['mrat'].where(_x.notna().sum(axis=1) >= 16)   # mean rating of all 21 portraits, for the respondents of Table 2 (at least 16 valid items)
 H['w_any'] = H['w_official']                               # round weight released with each round (see Appendix D)
 
 # ---------------------------------------------------------------- Table 1: 2005-2013, all territory surveyed

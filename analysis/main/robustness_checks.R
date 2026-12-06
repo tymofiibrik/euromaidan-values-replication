@@ -25,11 +25,11 @@ wald <- function(a, b, design = FALSE) { A <- mean_cov(h[wave == a], design); B 
 res$joint_2013_2022_indep <- c(wald("R6", "R10"), py$joint_2013_2022_indep$wald); res$joint_2022_2024_indep <- c(wald("R10", "R11"), py$joint_2022_2024_indep$wald)
 res$joint_2022_2024_design <- c(wald("R10", "R11", TRUE), py$joint_2022_2024_design$wald); res$joint_2013_2024_indep <- c(wald("R6", "R11"), py$joint_2013_2024_indep$wald)
 kish <- function(y, w) { m <- !is.na(y) & !is.na(w); y <- y[m]; w <- w[m]; n <- length(y); mu <- sum(w * y) / sum(w); sd <- sqrt(sum(w * (y - mu)^2) / sum(w) * n / (n - 1)); c(mu, sd, sd / sqrt(sum(w)^2 / sum(w^2))) }
-rawd <- function(items, a, b) { x <- rowMeans(7 - as.matrix(h[, ..items]), na.rm = TRUE); x[h$n_val_items < 17] <- NA
+rawd <- function(items, a, b) { x <- rowMeans(7 - as.matrix(h[, ..items]), na.rm = TRUE); x[h$n_val_items < 16] <- NA
   A <- kish(x[h$wave == a], h$w_any[h$wave == a]); B <- kish(x[h$wave == b], h$w_any[h$wave == b]); (B[1] - A[1]) / sqrt((A[2]^2 + B[2]^2) / 2) }
 res$raw_d_power_2013_2022 <- c(rawd(c("imprich", "iprspot"), "R6", "R10"), py$raw_d_power_2013_2022)
 res$raw_d_universalism_2013_2022 <- c(rawd(c("ipeqopt", "ipudrst", "impenv"), "R6", "R10"), py$raw_d_universalism_2013_2022)
-A <- kish(h[wave == "R6"]$mrat[h[wave == "R6"]$n_val_items >= 17], h[wave == "R6"]$w_any[h[wave == "R6"]$n_val_items >= 17]); B <- kish(h[wave == "R10"]$mrat[h[wave == "R10"]$n_val_items >= 17], h[wave == "R10"]$w_any[h[wave == "R10"]$n_val_items >= 17])
+A <- kish(h[wave == "R6"]$mrat[h[wave == "R6"]$n_val_items >= 16], h[wave == "R6"]$w_any[h[wave == "R6"]$n_val_items >= 16]); B <- kish(h[wave == "R10"]$mrat[h[wave == "R10"]$n_val_items >= 16], h[wave == "R10"]$w_any[h[wave == "R10"]$n_val_items >= 16])
 res$mrat_d_2013_2022 <- c((B[1] - A[1]) / sqrt((A[2]^2 + B[2]^2) / 2), py$mrat_d_2013_2022)
 z <- (D$m2022 - D$m2013) / sqrt(D$se2013^2 + D$se2022^2); crit <- abs(z) / qnorm(.975); names(crit) <- D$var
 res$deff_min_critical_inflation <- c(min(crit[VALS][crit[VALS] > 1]), py$deff_min_critical_inflation)

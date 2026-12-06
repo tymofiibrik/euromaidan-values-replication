@@ -23,9 +23,8 @@ def bars(ax, order, data, err=None):
     ax.legend(frameon=False, ncol=3, loc="upper right")
 
 # Figure 3: ratings (Table 3)
-R = {"Security": (4.71, 4.94, 4.91), "Conformity": (4.17, 4.12, 4.10), "Tradition": (4.09, 4.13, 4.09), "Benevolence": (4.52, 4.68, 4.62),
-     "Universalism": (4.48, 4.72, 4.69), "Self-direction": (4.15, 4.39, 4.31), "Stimulation": (3.47, 3.59, 3.48), "Hedonism": (3.53, 3.79, 3.74),
-     "Achievement": (3.93, 3.81, 3.71), "Power": (3.95, 3.52, 3.46)}
+T3 = pd.read_csv("a16/analysis/output/main_text/table2_2013_2022_2024.csv").set_index("indicator")   # Table 3 of the paper, at least 16 valid answers
+R = {n: tuple(round(float(T3.loc[n.lower().replace("-", ""), c]), 2) for c in ("mean_2013", "mean_2022", "mean_2024")) for n in NAMES}
 order = sorted(R, key=lambda v: -R[v][0])
 fig, ax = plt.subplots(figsize=(8, 4))
 bars(ax, order, R); ax.set_ylim(3, 5.2); ax.set_ylabel("Mean rating (scale 1–6)")

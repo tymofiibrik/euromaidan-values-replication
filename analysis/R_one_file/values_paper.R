@@ -259,8 +259,9 @@ own_ratings <- answers %>%
 value_ratings <- answers %>%
   group_by(person, group, value) %>%
   summarise(rating = mean(rating, na.rm = TRUE), .groups = "drop") %>%
-  filter(!is.na(rating))
+  mutate(rating = if_else(is.nan(rating), NA_real_, rating))
 
+# a group rating is missing if one of its values has no valid answer
 group_ratings <- value_ratings %>%
   group_by(person, group) %>%
   summarise(rating = mean(rating), .groups = "drop")
@@ -270,6 +271,7 @@ scores <- bind_rows(
   value_ratings %>% transmute(person, indicator = value, kind = "value", rating),
   group_ratings %>% transmute(person, indicator = group, kind = "group", rating)
 ) %>%
+  filter(!is.na(rating)) %>%
   left_join(own_ratings, by = "person") %>%
   left_join(respondents %>% select(-all_of(value_key$item)), by = "person") %>%
   mutate(priority  = rating - own_mean,
@@ -415,12 +417,12 @@ write_csv(table_1, "results/table_1.csv")
 # 7  TABLE 2  RATINGS IN JULY-AUGUST 2013, JANUARY-FEBRUARY 2022
 #    AND MAY-JULY 2024, AND THEIR CHANGE
 #    (paper: section "Change after Euromaidan and after the invasion";
-#    23 oblasts surveyed in all three rounds; at least 17 valid answers)
+#    23 oblasts surveyed in all three rounds; at least 16 valid answers)
 # ------------------------------------------------------------------------------
 
 # 7.1 Means of ratings and of priorities in each round
 round_means <- scores %>%
-  filter(common_territory, valid_items >= 17) %>%
+  filter(common_territory, valid_items >= 16) %>%
   pivot_longer(c(rating, priority), names_to = "scale", values_to = "score") %>%
   group_by(scale, indicator, year) %>%
   summarise(n           = n(),
@@ -472,10 +474,10 @@ print(as.data.frame(changes %>%
       digits = 2, row.names = FALSE)
 
 # 7.4 Text: "respondents of January 2022 gave somewhat higher answers to all 21 portraits"
-#     (respondents of Table 2: at least 17 valid answers)
+#     (respondents of Table 2: at least 16 valid answers)
 all_portraits <- own_ratings %>%
   left_join(respondents %>% select(person, year, weight, common_territory), by = "person") %>%
-  filter(common_territory, valid_items >= 17) %>%
+  filter(common_territory, valid_items >= 16) %>%
   group_by(year) %>%
   summarise(average     = weighted.mean(own_mean, weight),
             variance    = sum(weight * (own_mean - average)^2) / sum(weight),
@@ -512,7 +514,7 @@ for (one_indicator in c(ten_values, four_groups)) {
 
   sample_2013_2022 <- scores %>%
     filter(indicator == one_indicator, common_territory, complete_profile,
-           valid_items >= 17, year %in% c(2013, 2022))
+           valid_items >= 16, year %in% c(2013, 2022))
 
   characteristics <- model.matrix(~ age_group + female + education + income_group + settlement +
                                     macro_region + employed + marital, data = sample_2013_2022)[, -1]
@@ -580,7 +582,7 @@ ggsave("results/figure_2_composition.png", figure_2, width = 7.5, height = 5, dp
 
 # 9.1 Means by birth cohort and round
 cohort_means <- scores %>%
-  filter(kind == "group", common_territory, complete_profile, valid_items >= 17) %>%
+  filter(kind == "group", common_territory, complete_profile, valid_items >= 16) %>%
   group_by(indicator, cohort, year) %>%
   summarise(n = n(), average = weighted.mean(rating, weight), .groups = "drop")
 
@@ -634,7 +636,7 @@ print(as.data.frame(respondents %>%
 #      (respondents of Table 2)
 all_portraits_by_region <- own_ratings %>%
   left_join(respondents %>% select(person, year, weight, common_territory, macro_region), by = "person") %>%
-  filter(common_territory, valid_items >= 17, year %in% c(2013, 2022)) %>%
+  filter(common_territory, valid_items >= 16, year %in% c(2013, 2022)) %>%
   group_by(macro_region, year) %>%
   summarise(average     = weighted.mean(own_mean, weight),
             variance    = sum(weight * (own_mean - average)^2) / sum(weight),
@@ -651,7 +653,7 @@ print(as.data.frame(all_portraits_by_region), digits = 3, row.names = FALSE)
 
 # 10.3 Figure 4: change in priority by macro-region
 regions <- scores %>%
-  filter(common_territory, valid_items >= 17, year %in% c(2013, 2022)) %>%
+  filter(common_territory, valid_items >= 16, year %in% c(2013, 2022)) %>%
   group_by(indicator, kind, macro_region, year) %>%
   summarise(average     = weighted.mean(priority, weight),
             variance    = sum(weight * (priority - average)^2) / sum(weight),
